@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lyra — Private Music Client for Android</title>
+  <meta
+    name="description"
+    content="Lyra is a matte-dark Android music client with 4-engine smart relay routing, private offline caching, dual-player crossfade, synced lyrics, and direct split-APK updates."
+  />
+  <meta name="theme-color" content="#191414" />
+  <meta property="og:title" content="Lyra — Private Music Client for Android" />
+  <meta
+    property="og:description"
+    content="4-engine smart relay, private offline vault, dual-player crossfade & EQ, synced lyrics, and direct split-APK releases for Android."
+  />
+  <meta property="og:image" content="./lyra_logo.png" />
+  <meta property="og:type" content="website" />
+
+  <link rel="icon" type="image/png" href="./lyra_logo.png" />
+  <link rel="apple-touch-icon" href="./lyra_logo.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Subtle tactile film-grain layer -->
+  <div class="film-grain" aria-hidden="true"></div>
+
+  <!-- Navigation -->
+  <header class="site-header" id="top">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="Lyra home">
+        <img
+          src="./lyra_logo.png"
+          alt="Lyra logo"
+          class="brand-logo"
+          width="32"
+          height="32"
+        />
+        <span class="brand-wordmark">Lyra</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#screens" class="nav-link">Interface</a>
+        <a href="#specs" class="nav-link">Specs</a>
+        <a href="#download" class="nav-link">Releases</a>
+        <a href="#install" class="nav-link">Install</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#download" class="btn btn-cobalt nav-cta" id="navDownloadCta">
+          <span>Download</span>
+          <span class="mono nav-cta-ver" data-release-version>v2.4.0</span>
+        </a>
+        <button
+          type="button"
+          class="mobile-menu-btn"
+          id="mobileMenuBtn"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="mobileNav"
+        >
+          <span class="menu-line"></span>
+          <span class="menu-line"></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav" id="mobileNav" hidden>
+      <div class="container mobile-nav-inner">
+        <a href="#screens" class="mobile-nav-link">Interface</a>
+        <a href="#specs" class="mobile-nav-link">Specifications</a>
+        <a href="#download" class="mobile-nav-link">Release Downloads</a>
+        <a href="#install" class="mobile-nav-link">Install Guide</a>
+        <a
+          href="https://github.com/opman2011/lyra/releases"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="mobile-nav-link mono"
+        >
+          GitHub Repository
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Asymmetric Hero + 3D Acoustic Scene + 3D Phone Showcase -->
+    <section class="hero" id="overview" aria-labelledby="heroHeading">
+      <div class="hero-canvas-wrap" aria-hidden="true">
+        <canvas id="acousticCanvas" class="acoustic-canvas"></canvas>
+        <div class="hero-canvas-fallback"></div>
+        <div class="hero-vignette"></div>
+      </div>
+
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="hero-meta-row">
+            <span class="mono meta-tag">ANDROID CLIENT</span>
+            <span class="meta-divider" aria-hidden="true">/</span>
+            <span class="mono meta-version" data-release-version>v2.4.0</span>
+          </div>
+
+          <h1 class="hero-title" id="heroHeading">
+            Built for quiet playback and local control.
+          </h1>
+
+          <p class="hero-lead">
+            Lyra routes audio across four playback engines, caches tracks in a
+            private offline vault, blends transitions with dual-player crossfade
+            and EQ, and ships direct signed split-APKs with no account required.
+          </p>
+
+          <div class="hero-cta-group">
+            <a
+              href="https://github.com/opman2011/lyra/releases/download/v2.4.0/app-arm64-v8a-release.apk"
+              class="btn btn-cobalt btn-lg"
+              id="heroDownloadBtn"
+              data-primary-download
+            >
+              <svg
+                class="btn-icon"
+                width="16"
+                height="16"
+                viewBox="0 0 16 16"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M8 2.25v7.5m0 0l-3-3m3 3l3-3M2.75 12.25h10.5"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="square"
+                />
+              </svg>
+              <span>Download APK</span>
+              <span class="mono btn-sub" data-primary-size>23.6 MB</span>
+            </a>
+
+            <a href="#specs" class="btn btn-ghost btn-lg">
+              <span>Read Specs</span>
+            </a>
+          </div>
+
+          <dl class="hero-readout" aria-label="Build summary">
+            <div class="readout-item">
+              <dt class="mono">ARCHITECTURE</dt>
+              <dd class="mono" data-primary-abi>arm64-v8a</dd>
+            </div>
+            <div class="readout-item">
+              <dt class="mono">RELEASE</dt>
+              <dd class="mono" data-release-date>Dec 25, 2026</dd>
+            </div>
+            <div class="readout-item">
+              <dt class="mono">DISTRIBUTION</dt>
+              <dd class="mono">Direct APK</dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- 3D Damped-Tilt Android Showcase -->
+        <div class="hero-showcase">
+          <div class="phone-stage" id="phoneStage">
+            <div class="phone-tilt" id="phoneTilt">
+              <div class="phone-chassis" role="region" aria-label="Lyra app screen showcase">
+                <span class="phone-btn phone-btn-vol-up" aria-hidden="true"></span>
+                <span class="phone-btn phone-btn-vol-down" aria-hidden="true"></span>
+                <span class="phone-btn phone-btn-power" aria-hidden="true"></span>
+
+                <div class="phone-bezel">
+                  <div class="phone-speaker" aria-hidden="true"></div>
+                  <div class="phone-camera" aria-hidden="true"></div>
+
+                  <div
+                    class="phone-screen"
+                    id="phoneScreen"
+                    tabindex="0"
+                    aria-roledescription="carousel"
+                    aria-label="App screenshots. Swipe left or right, or use arrow keys."
+                  >
+                    <div class="screen-track" id="screenTrack">
+                      <figure class="screen-slide is-active" data-slide-index="0">
+                        <img
+                          src="./screenshots/now-playing.jpg"
+                          alt="Lyra Now Playing screen showing Lutt Le Gaya artwork, progress scrubber, download, share, favorite, lyrics, queue, and EQ controls"
+                          width="461"
+                          height="1024"
+                          decoding="async"
+                          fetchpriority="high"
+                          draggable="false"
+                        />
+                      </figure>
+                      <figure class="screen-slide" data-slide-index="1">
+                        <img
+                          src="./screenshots/home.jpg"
+                          alt="Lyra Home tab displaying Fresh Discoveries, listening recommendations, Featured Playlists, and bottom navigation"
+                          width="461"
+                          height="1024"
+                          decoding="async"
+                          draggable="false"
+                        />
+                      </figure>
+                      <figure class="screen-slide" data-slide-index="2">
+                        <img
+                          src="./screenshots/lyrics.jpg"
+                          alt="Lyra Synced Lyrics screen displaying time-aligned lyrics for Mann Mera by Gajendra Verma with the active line highlighted"
+                          width="461"
+                          height="1024"
+                          decoding="async"
+                          draggable="false"
+                        />
+                      </figure>
+                      <figure class="screen-slide" data-slide-index="3">
+                        <img
+                          src="./screenshots/library.jpg"
+                          alt="Lyra Library Offline Vault tab with Play All button and five downloaded offline tracks"
+                          width="461"
+                          height="1024"
+                          decoding="async"
+                          draggable="false"
+                        />
+                      </figure>
+                    </div>
+
+                    <div class="screen-glare" aria-hidden="true"></div>
+
+                    <button
+                      type="button"
+                      class="screen-expand-btn"
+                      id="screenExpandBtn"
+                      aria-label="Open current screenshot in fullscreen lightbox"
+                    >
+                      <svg
+                        width="14"
+                        height="14"
+                        viewBox="0 0 16 16"
+                        fill="none"
+                        aria-hidden="true"
+                      >
+                        <path
+                          d="M6 2.5H2.5V6M10 2.5h3.5V6M13.5 10v3.5H10M2.5 10v3.5H6"
+                          stroke="currentColor"
+                          stroke-width="1.5"
+                          stroke-linecap="square"
+                        />
+                      </svg>
+                    </button>
+                  </div>
+
+                  <div class="phone-chin-bar" aria-hidden="true"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="showcase-controls">
+            <div class="screen-tabs" role="tablist" aria-label="Choose app screenshot">
+              <button
+                type="button"
+                role="tab"
+                class="screen-tab is-active"
+                aria-selected="true"
+                data-tab-index="0"
+                id="tab-now-playing"
+              >
+                <span class="mono tab-idx">01</span>
+                <span>Player</span>
+              </button>
+              <button
+                type="button"
+                role="tab"
+                class="screen-tab"
+                aria-selected="false"
+                data-tab-index="1"
+                id="tab-home"
+              >
+                <span class="mono tab-idx">02</span>
+                <span>Home</span>
+              </button>
+              <button
+                type="button"
+                role="tab"
+                class="screen-tab"
+                aria-selected="false"
+                data-tab-index="2"
+                id="tab-lyrics"
+              >
+                <span class="mono tab-idx">03</span>
+                <span>Lyrics</span>
+              </button>
+              <button
+                type="button"
+                role="tab"
+                class="screen-tab"
+                aria-selected="false"
+                data-tab-index="3"
+                id="tab-library"
+              >
+                <span class="mono tab-idx">04</span>
+                <span>Vault</span>
+              </button>
+            </div>
+            <p class="mono showcase-hint" id="showcaseCaption">
+              01 / 04 — Now Playing
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- All 4 Screenshots Strip -->
+    <section class="section screens-section" id="screens" aria-labelledby="screensHeading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="mono section-kicker">INTERFACE</p>
+            <h2 class="section-title" id="screensHeading">Captured directly on Android</h2>
+          </div>
+          <p class="section-aside">
+            Select any frame to inspect it full-size or cycle through screens in the player above.
+          </p>
+        </div>
+
+        <div class="gallery-grid">
+          <button
+            type="button"
+            class="gallery-card"
+            data-lightbox-open="0"
+            aria-label="Inspect Now Playing screenshot"
+          >
+            <div class="gallery-frame">
+              <img
+                src="./screenshots/now-playing.jpg"
+                alt="Lyra Now Playing screen"
+                width="461"
+                height="1024"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <div class="gallery-meta">
+              <span class="mono gallery-index">01</span>
+              <span class="gallery-label">Now Playing</span>
+            </div>
+          </button>
+
+          <button
+            type="button"
+            class="gallery-card"
+            data-lightbox-open="1"
+            aria-label="Inspect Home tab screenshot"
+          >
+            <div class="gallery-frame">
+              <img
+                src="./screenshots/home.jpg"
+                alt="Lyra Home tab screen"
+                width="461"
+                height="1024"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <div class="gallery-meta">
+              <span class="mono gallery-index">02</span>
+              <span class="gallery-label">Home</span>
+            </div>
+          </button>
+
+          <button
+            type="button"
+            class="gallery-card"
+            data-lightbox-open="2"
+            aria-label="Inspect Synced Lyrics screenshot"
+          >
+            <div class="gallery-frame">
+              <img
+                src="./screenshots/lyrics.jpg"
+                alt="Lyra Synced Lyrics screen"
+                width="461"
+                height="1024"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <div class="gallery-meta">
+              <span class="mono gallery-index">03</span>
+              <span class="gallery-label">Synced Lyrics</span>
+            </div>
+          </button>
+
+          <button
+            type="button"
+            class="gallery-card"
+            data-lightbox-open="3"
+            aria-label="Inspect Library Offline Vault screenshot"
+          >
+            <div class="gallery-frame">
+              <img
+                src="./screenshots/library.jpg"
+                alt="Lyra Library Offline Vault screen"
+                width="461"
+                height="1024"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <div class="gallery-meta">
+              <span class="mono gallery-index">04</span>
+              <span class="gallery-label">Offline Vault</span>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01-06 Editorial Spec Grid -->
+    <section class="section specs-section" id="specs" aria-labelledby="specsHeading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="mono section-kicker">SPECIFICATIONS</p>
+            <h2 class="section-title" id="specsHeading">Six subsystems, no clutter</h2>
+          </div>
+          <p class="section-aside">
+            Designed around deterministic playback fallback, local storage hygiene, and predictable Android audio focus.
+          </p>
+        </div>
+
+        <ol class="spec-grid">
+          <li class="spec-card">
+            <div class="spec-top">
+              <span class="mono spec-index">01</span>
+              <span class="mono spec-tag">ROUTING</span>
+            </div>
+            <h3 class="spec-title">4-Engine Smart Relay</h3>
+            <p class="spec-body">
+              Resolves streams across four independent playback engines and fails over automatically when an upstream endpoint stalls or throttles.
+            </p>
+          </li>
+
+          <li class="spec-card">
+            <div class="spec-top">
+              <span class="mono spec-index">02</span>
+              <span class="mono spec-tag">STORAGE</span>
+            </div>
+            <h3 class="spec-title">Private Offline Vault</h3>
+            <p class="spec-body">
+              Caches downloaded audio and metadata inside app-scoped storage so offline tracks play immediately without polluting shared media folders.
+            </p>
+          </li>
+
+          <li class="spec-card">
+            <div class="spec-top">
+              <span class="mono spec-index">03</span>
+              <span class="mono spec-tag">QUEUE</span>
+            </div>
+            <h3 class="spec-title">3-Tier Queue &amp; Autoplay</h3>
+            <p class="spec-body">
+              Separates explicit user additions, active album or playlist context, and related autoplay tracks so reordering never clobbers what is next.
+            </p>
+          </li>
+
+          <li class="spec-card">
+            <div class="spec-top">
+              <span class="mono spec-index">04</span>
+              <span class="mono spec-tag">AUDIO DSP</span>
+            </div>
+            <h3 class="spec-title">Dual-Player Crossfade &amp; EQ</h3>
+            <p class="spec-body">
+              Runs two pre-buffered audio decks for gapless track overlap paired with built-in multi-band equalization directly inside the Now Playing sheet.
+            </p>
+          </li>
+
+          <li class="spec-card">
+            <div class="spec-top">
+              <span class="mono spec-index">05</span>
+              <span class="mono spec-tag">LYRICS</span>
+            </div>
+            <h3 class="spec-title">Synced Lyrics &amp; Local Replay</h3>
+            <p class="spec-body">
+              Scrolls line-synced lyrics in lockstep with playback position, highlights the active phrase, and refreshes cleanly while replaying cached tracks.
+            </p>
+          </li>
+
+          <li class="spec-card">
+            <div class="spec-top">
+              <span class="mono spec-index">06</span>
+              <span class="mono spec-tag">UPDATES</span>
+            </div>
+            <h3 class="spec-title">In-App Split-APK Updater</h3>
+            <p class="spec-body">
+              Checks GitHub Releases directly for newer builds and pulls only the matching ABI package to keep updates compact on mobile connections.
+            </p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Live Download Hub -->
+    <section class="section download-section" id="download" aria-labelledby="downloadHeading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="mono section-kicker">RELEASES</p>
+            <h2 class="section-title" id="downloadHeading">Download for Android</h2>
+          </div>
+          <div class="release-status-bar">
+            <span class="mono release-source" id="releaseStatus">
+              Checking GitHub Releases
+            </span>
+            <a
+              href="https://github.com/opman2011/lyra/releases/tag/v2.4.0"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="mono release-notes-link"
+              id="releaseNotesLink"
+            >
+              Release notes
+            </a>
+          </div>
+        </div>
+
+        <div class="download-hub">
+          <div class="download-primary-card">
+            <div class="download-primary-info">
+              <div class="download-badges">
+                <span class="mono badge-recommended">RECOMMENDED</span>
+                <span class="mono badge-ver" data-release-version>v2.4.0</span>
+                <span class="mono badge-date" data-release-date>Dec 25, 2026</span>
+              </div>
+
+              <h3 class="download-filename mono" id="primaryFilename">
+                app-arm64-v8a-release.apk
+              </h3>
+              <p class="download-desc">
+                For modern 64-bit Android phones and tablets (ARM64). Smallest install footprint for current hardware.
+              </p>
+
+              <div class="checksum-row" id="primaryChecksumRow">
+                <span class="mono checksum-label">SHA-256</span>
+                <code class="mono checksum-value" id="primaryChecksum">
+                  1725a8fda30d...30fd2adce
+                </code>
+                <button
+                  type="button"
+                  class="mono copy-btn"
+                  data-copy-digest="1725a8fda30de475dda8ad916d5bc1e32c753c4d4a58f14b1b259bb30fd2adce"
+                  id="primaryCopyBtn"
+                >
+                  Copy
+                </button>
+              </div>
+            </div>
+
+            <div class="download-primary-action">
+              <div class="size-block">
+                <span class="mono size-value" id="primarySizeDisplay">23.6 MB</span>
+                <span class="mono size-sub">SIGNED APK</span>
+              </div>
+              <a
+                href="https://github.com/opman2011/lyra/releases/download/v2.4.0/app-arm64-v8a-release.apk"
+                class="btn btn-cobalt btn-lg download-btn-full"
+                id="hubPrimaryBtn"
+                data-primary-download
+              >
+                <span>Download arm64-v8a</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="drawer-shell">
+            <button
+              type="button"
+              class="drawer-toggle"
+              id="abiDrawerToggle"
+              aria-expanded="false"
+              aria-controls="abiDrawerPanel"
+            >
+              <span class="mono drawer-toggle-title">
+                Other builds — Universal &amp; 32-bit ARM
+              </span>
+              <span class="mono drawer-toggle-meta">
+                <span id="drawerActionText">Show</span>
+                <svg
+                  class="drawer-chevron"
+                  width="14"
+                  height="14"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M3.5 6l4.5 4.5L12.5 6"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="square"
+                  />
+                </svg>
+              </span>
+            </button>
+
+            <div class="drawer-panel" id="abiDrawerPanel" hidden>
+              <div class="variant-list" id="variantList">
+                <!-- Populated by app.js with live API data or v2.4.0 fallback -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3-Step Install Strip -->
+    <section class="section install-section" id="install" aria-labelledby="installHeading">
+      <div class="container">
+        <div class="section-head install-head">
+          <div>
+            <p class="mono section-kicker">INSTALLATION</p>
+            <h2 class="section-title" id="installHeading">Three steps to install</h2>
+          </div>
+        </div>
+
+        <ol class="install-strip">
+          <li class="install-step">
+            <span class="mono step-num">01</span>
+            <h3 class="step-title">Download the APK</h3>
+            <p class="step-body">
+              Grab <code>app-arm64-v8a-release.apk</code> above. If you are unsure of your device ABI, open the drawer and choose the universal package.
+            </p>
+          </li>
+          <li class="install-step">
+            <span class="mono step-num">02</span>
+            <h3 class="step-title">Allow unknown sources</h3>
+            <p class="step-body">
+              Open the downloaded file from your browser or Files app. Grant install permission for that source when Android prompts you.
+            </p>
+          </li>
+          <li class="install-step">
+            <span class="mono step-num">03</span>
+            <h3 class="step-title">Install and launch</h3>
+            <p class="step-body">
+              Confirm the installation prompt and open Lyra. Future releases can be checked and pulled through the built-in split-APK updater.
+            </p>
+          </li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimal Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img
+          src="./lyra_logo.png"
+          alt="Lyra logo"
+          class="footer-logo"
+          width="28"
+          height="28"
+          loading="lazy"
+        />
+        <div class="footer-brand-text">
+          <span class="brand-wordmark">Lyra</span>
+          <span class="mono footer-sub">Android audio client · Direct APK</span>
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <a
+          href="https://github.com/opman2011/lyra"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="footer-link mono"
+        >
+          GitHub
+        </a>
+        <a
+          href="https://github.com/opman2011/lyra/releases"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="footer-link mono"
+        >
+          Releases
+        </a>
+        <a href="#top" class="footer-link mono">Top</a>
+        <span class="mono footer-version" data-release-version>v2.4.0</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Fullscreen Lightbox -->
+  <div
+    class="lightbox"
+    id="lightbox"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="lightboxTitle"
+    hidden
+  >
+    <div class="lightbox-backdrop" data-lightbox-close></div>
+    <div class="lightbox-dialog">
+      <div class="lightbox-header">
+        <div class="lightbox-meta">
+          <span class="mono lightbox-counter" id="lightboxCounter">01 / 04</span>
+          <span class="lightbox-title" id="lightboxTitle">Now Playing</span>
+        </div>
+        <button
+          type="button"
+          class="lightbox-close"
+          id="lightboxCloseBtn"
+          aria-label="Close fullscreen preview"
+          data-lightbox-close
+        >
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 18 18"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M4 4l10 10M14 4L4 14"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="square"
+            />
+          </svg>
+        </button>
+      </div>
+
+      <div class="lightbox-stage">
+        <button
+          type="button"
+          class="lightbox-nav lightbox-prev"
+          id="lightboxPrevBtn"
+          aria-label="Previous screenshot"
+        >
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 20 20"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M12.5 4.5L7 10l5.5 5.5"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="square"
+            />
+          </svg>
+        </button>
+
+        <div class="lightbox-frame" id="lightboxFrame">
+          <img
+            src="./screenshots/now-playing.jpg"
+            alt=""
+            class="lightbox-img"
+            id="lightboxImg"
+            width="461"
+            height="1024"
+          />
+        </div>
+
+        <button
+          type="button"
+          class="lightbox-nav lightbox-next"
+          id="lightboxNextBtn"
+          aria-label="Next screenshot"
+        >
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 20 20"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M7.5 4.5L13 10l-5.5 5.5"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="square"
+            />
+          </svg>
+        </button>
+      </div>
+
+      <p class="lightbox-caption" id="lightboxCaption">
+        Artwork sheet with progress scrubber, download, share, favorite, lyrics, queue, and EQ controls.
+      </p>
+    </div>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
