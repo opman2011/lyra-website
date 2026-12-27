@@ -1,76 +1,142 @@
 const SCREENS = [
   {
-    src: "./screenshots/now-playing.jpg",
-    title: "Now Playing",
+    key: "player",
     short: "Player",
-    caption: "Artwork sheet with progress scrubber, download, share, favorite, lyrics, queue, and EQ controls.",
+    title: "Now Playing",
+    desktopSrc: "./screenshots/desktop-player.webp",
+    desktopTitle: "Now Playing Overlay",
+    desktopAlt:
+      "Lyra v2.5.0 Windows Desktop Now Playing overlay with full-bleed square cover art, Smart Glass synced lyrics panel, and bottom playback bar",
+    desktopCaption:
+      "Full Windows Desktop Now Playing overlay with full-bleed square cover art, Smart Glass synced lyrics panel, and full-width playback bar.",
+    mobileSrc: "./screenshots/now-playing.jpg",
+    mobileTitle: "Now Playing",
+    mobileCaption:
+      "Artwork sheet with progress scrubber, download, share, favorite, lyrics, queue, and equalizer controls.",
     barEnergy: 1.0,
     ringTilt: 0.0,
   },
   {
-    src: "./screenshots/home.jpg",
-    title: "Home",
+    key: "home",
     short: "Home",
-    caption: "Fresh Discoveries, listening-based recommendations, Featured Playlists, and bottom navigation bar.",
-    barEnergy: 0.68,
+    title: "Home",
+    desktopSrc: "./screenshots/desktop-home.webp",
+    desktopTitle: "Home & Sidebar",
+    desktopAlt:
+      "Lyra v2.5.0 Windows Desktop Home screen with sidebar navigation, Quick Picks, Daily Mixes, Made For You, and playback bar",
+    desktopCaption:
+      "Windows Desktop shell featuring left sidebar playlists, Quick Picks, auto 2x2 Daily Mix collages, Made For You, and full playback controls.",
+    mobileSrc: "./screenshots/home.jpg",
+    mobileTitle: "Home",
+    mobileCaption:
+      "Fresh Discoveries, listening-based recommendations, Featured Playlists, and bottom navigation bar.",
+    barEnergy: 0.72,
     ringTilt: 0.22,
   },
   {
-    src: "./screenshots/lyrics.jpg",
-    title: "Synced Lyrics",
+    key: "lyrics",
     short: "Lyrics",
-    caption: "Time-aligned scrolling lyrics with active-line highlight and manual refresh control.",
-    barEnergy: 0.82,
+    title: "Synced Lyrics",
+    desktopSrc: "./screenshots/desktop-lyrics.webp",
+    desktopTitle: "Side Lyrics Panel",
+    desktopAlt:
+      "Lyra v2.5.0 Windows Desktop Home view with slide-over synced lyrics panel open",
+    desktopCaption:
+      "Real-time .lrc synced lyrics docked in the right Smart Glass panel beside your browsing view, toggled with L.",
+    mobileSrc: "./screenshots/lyrics.jpg",
+    mobileTitle: "Synced Lyrics",
+    mobileCaption:
+      "Time-aligned scrolling lyrics with active-line highlight and manual refresh control.",
+    barEnergy: 0.85,
     ringTilt: -0.2,
   },
   {
-    src: "./screenshots/library.jpg",
-    title: "Offline Vault",
+    key: "vault",
     short: "Vault",
-    caption: "Library tab filtered to Offline Vault with Play All control and locally cached tracks.",
-    barEnergy: 0.56,
+    title: "Offline Vault",
+    desktopSrc: "./screenshots/desktop-vault.webp",
+    desktopTitle: "Offline Vault & Queue",
+    desktopAlt:
+      "Lyra v2.5.0 Windows Desktop Library Offline Vault tab alongside the 3-tier Queue panel with Smart Autoplay",
+    desktopCaption:
+      "Offline Vault track list with 1-tap Play All paired beside the 3-tier Queue (Now Playing, User Queue, Context, Autoplay).",
+    mobileSrc: "./screenshots/library.jpg",
+    mobileTitle: "Offline Vault",
+    mobileCaption:
+      "Library tab filtered to Offline Vault with Play All control and locally cached tracks.",
+    barEnergy: 0.6,
     ringTilt: 0.14,
   },
 ];
 
+const ACCENT_PRESETS = {
+  cobalt: { name: "Cobalt", hex: 0x3b82f6, emissive: 0x1e4ea8 },
+  emerald: { name: "Emerald", hex: 0x10b981, emissive: 0x065f46 },
+  crimson: { name: "Crimson", hex: 0xef4444, emissive: 0x991b1b },
+  violet: { name: "Violet", hex: 0xa855f7, emissive: 0x6b21a8 },
+};
+
 const FALLBACK_RELEASE = {
-  tag_name: "v2.4.0",
-  published_at: "2026-12-25T10:52:57Z",
-  html_url: "https://github.com/opman2011/lyra/releases/tag/v2.4.0",
+  tag_name: "v2.5.0",
+  published_at: "2026-12-27T07:24:20Z",
+  html_url: "https://github.com/opman2011/lyra/releases/tag/v2.5.0",
+  body: [
+    "## What's New in Lyra v2.5.0",
+    "- **Lyra for Windows PC:** Available on Windows with the same dark Smart Glass design, customizable themes, synced playlists, full playback bar, keyboard shortcuts, and media key controls.",
+    "- **Crisp HD Album Covers:** Sharp, full-bleed square album artwork across Home, Search, Playlists, Now Playing, and Offline Downloads with no black bars.",
+    "- **Fast In-App Updates (Android & Windows):** Faster automatic updates directly inside Lyra without opening a browser.",
+    "- **Reliability & Polish:** Smoother offline playback, consistent custom themes across every screen, and general stability improvements.",
+    "### Which File to Download",
+    "- **Windows PC:** `Lyra-v2.5.0-Windows-Setup.exe` (recommended installer; if Windows SmartScreen appears, click **More info -> Run anyway**), or `Lyra-v2.5.0-Windows-Portable.zip` for portable use.",
+    "- **Android:** `app-arm64-v8a-release.apk` (recommended for most modern phones), `app-universal-release.apk` if unsure, or `app-armeabi-v7a-release.apk` for older 32-bit phones.",
+  ].join("\n"),
   assets: [
     {
-      name: "app-arm64-v8a-release.apk",
-      size: 24786775,
-      digest: "sha256:1725a8fda30de475dda8ad916d5bc1e32c753c4d4a58f14b1b259bb30fd2adce",
+      name: "Lyra-v2.5.0-Windows-Setup.exe",
+      size: 19856259,
+      digest: "sha256:f7b3d9665d1a985d7f74f46356dbad95ab0037267d4b5ca15ff7fe58e14de8d9",
       browser_download_url:
-        "https://github.com/opman2011/lyra/releases/download/v2.4.0/app-arm64-v8a-release.apk",
+        "https://github.com/opman2011/lyra/releases/download/v2.5.0/Lyra-v2.5.0-Windows-Setup.exe",
+    },
+    {
+      name: "Lyra-v2.5.0-Windows-Portable.zip",
+      size: 24748490,
+      digest: "sha256:2b88408b52713377a72789f0fe1e2307cf2c5651e5635d0bc5ae21adb7b0ae55",
+      browser_download_url:
+        "https://github.com/opman2011/lyra/releases/download/v2.5.0/Lyra-v2.5.0-Windows-Portable.zip",
+    },
+    {
+      name: "app-arm64-v8a-release.apk",
+      size: 29605614,
+      digest: "sha256:e0061cb6d9070abfa38a187326de63e68384a7c00778be07aa09de8c5b3bd2f4",
+      browser_download_url:
+        "https://github.com/opman2011/lyra/releases/download/v2.5.0/app-arm64-v8a-release.apk",
     },
     {
       name: "app-universal-release.apk",
-      size: 67097829,
-      digest: "sha256:6ea241fe0b1b5fe53203e00714ab30920c434611c8c5a223f26f4fd8a36c905f",
+      size: 80583368,
+      digest: "sha256:3d6943661ec242adb475f8145fa1565204370afbb7be819b7ccb77fd4ef1e960",
       browser_download_url:
-        "https://github.com/opman2011/lyra/releases/download/v2.4.0/app-universal-release.apk",
+        "https://github.com/opman2011/lyra/releases/download/v2.5.0/app-universal-release.apk",
     },
     {
       name: "app-armeabi-v7a-release.apk",
-      size: 22931095,
-      digest: "sha256:6486ae0e8b137026e8daf85500b2963069775697ed69451bc63c65ba11af07d3",
+      size: 27235438,
+      digest: "sha256:131d03e7399bd00da0af60df5d36a7cd42bfe2126a6f8d361e04a6de2e3f8861",
       browser_download_url:
-        "https://github.com/opman2011/lyra/releases/download/v2.4.0/app-armeabi-v7a-release.apk",
+        "https://github.com/opman2011/lyra/releases/download/v2.5.0/app-armeabi-v7a-release.apk",
     },
     {
       name: "app-x86_64-release.apk",
-      size: 26219131,
-      digest: "sha256:2828f8a7fef0b7dbdc78529798e3cd4c3c1d2ca61576f3b7c39da808df36dcae",
+      size: 30824244,
+      digest: "sha256:c76b22210e8c92483efd4747ef0cfbbec4c55903a4f5b9b4bcf80514a65ce48c",
       browser_download_url:
-        "https://github.com/opman2011/lyra/releases/download/v2.4.0/app-x86_64-release.apk",
+        "https://github.com/opman2011/lyra/releases/download/v2.5.0/app-x86_64-release.apk",
     },
   ],
 };
 
-const ASSET_DESCRIPTIONS = {
-  "app-arm64-v8a-release.apk": "64-bit ARM devices (recommended)",
+const ANDROID_DESCRIPTIONS = {
   "app-universal-release.apk": "All Android ABIs combined in one package",
   "app-armeabi-v7a-release.apk": "Older 32-bit ARM devices",
   "app-x86_64-release.apk": "Android emulators and x86_64 hardware",
@@ -83,20 +149,32 @@ const sceneState = {
   targetTilt: SCREENS[0].ringTilt,
   pointerX: 0,
   pointerY: 0,
+  paused: REDUCED_MOTION,
+  accentKey: "cobalt",
+  onAccentChange: null,
 };
 
 let activeIndex = 0;
+let activePlatform = "windows";
+let detectedOS = null;
+let lightboxPlatform = "desktop";
+let lightboxIndex = 0;
+let currentReleaseAssets = {
+  windowsSetup: FALLBACK_RELEASE.assets[0],
+  windowsPortable: FALLBACK_RELEASE.assets[1],
+  androidPrimary: FALLBACK_RELEASE.assets[2],
+};
 let lastFocusedBeforeLightbox = null;
 
-/* ── Helpers ───────────────────────────────────────────────────────────── */
+/* Helpers */
 function formatMB(bytes) {
-  if (!Number.isFinite(bytes) || bytes <= 0) return "—";
+  if (!Number.isFinite(bytes) || bytes <= 0) return "--";
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
 }
 
 function formatDate(iso) {
   const d = new Date(iso);
-  if (Number.isNaN(d.getTime())) return "Dec 25, 2026";
+  if (Number.isNaN(d.getTime())) return "Dec 27, 2026";
   return d.toLocaleDateString("en-US", {
     month: "short",
     day: "numeric",
@@ -111,7 +189,41 @@ function stripDigestPrefix(digest) {
 
 function truncateHash(hash) {
   if (!hash || hash.length < 22) return hash || "unavailable";
-  return `${hash.slice(0, 12)}...${hash.slice(-9)}`;
+  return `${hash.slice(0, 12)}...${hash.slice(-10)}`;
+}
+
+function safeReleaseUrl(url) {
+  try {
+    const parsed = new URL(String(url));
+    if (parsed.protocol === "https:" && parsed.hostname === "github.com") {
+      return parsed.href;
+    }
+  } catch {
+    // Fallback below
+  }
+  return FALLBACK_RELEASE.html_url;
+}
+
+function runWithViewTransition(updateFn) {
+  if (REDUCED_MOTION || typeof document.startViewTransition !== "function") {
+    updateFn();
+    return;
+  }
+  const vt = document.startViewTransition(() => {
+    updateFn();
+  });
+  vt.ready.catch(() => {});
+}
+
+function detectVisitorOS() {
+  const ua = navigator.userAgent || "";
+  const platform =
+    navigator.userAgentData && typeof navigator.userAgentData.platform === "string"
+      ? navigator.userAgentData.platform
+      : navigator.platform || "";
+  if (/android/i.test(ua) || /android/i.test(platform)) return "android";
+  if (/win/i.test(platform) || /windows/i.test(ua)) return "windows";
+  return null;
 }
 
 async function copyText(text, btn) {
@@ -140,7 +252,7 @@ async function copyText(text, btn) {
   }, 1600);
 }
 
-/* ── Mobile navigation ─────────────────────────────────────────────────── */
+/* Mobile Navigation */
 function initMobileNav() {
   const btn = document.getElementById("mobileMenuBtn");
   const panel = document.getElementById("mobileNav");
@@ -160,63 +272,250 @@ function initMobileNav() {
   });
 }
 
-/* ── 3D Damped-Tilt Phone + Swipeable Tabs ─────────────────────────────── */
-function setActiveScreen(index) {
-  const count = SCREENS.length;
-  activeIndex = ((index % count) + count) % count;
+/* Theme Accent Swatch Control */
+function initAccentSwatches() {
+  const buttons = document.querySelectorAll("[data-accent-choice]");
+  const applyAccent = (key) => {
+    if (!ACCENT_PRESETS[key]) return;
+    sceneState.accentKey = key;
+    document.documentElement.setAttribute("data-accent", key);
+    buttons.forEach((b) => {
+      const active = b.dataset.accentChoice === key;
+      b.classList.toggle("is-active", active);
+      b.setAttribute("aria-pressed", String(active));
+    });
+    if (typeof sceneState.onAccentChange === "function") {
+      sceneState.onAccentChange(ACCENT_PRESETS[key]);
+    }
+  };
 
-  const track = document.getElementById("screenTrack");
-  const tabs = document.querySelectorAll(".screen-tab");
-  const slides = document.querySelectorAll(".screen-slide");
-  const caption = document.getElementById("showcaseCaption");
-
-  if (track) {
-    track.style.transform = `translate3d(-${activeIndex * 100}%, 0, 0)`;
-  }
-
-  slides.forEach((slide, i) => {
-    slide.classList.toggle("is-active", i === activeIndex);
+  buttons.forEach((btn) => {
+    btn.addEventListener("click", () => applyAccent(btn.dataset.accentChoice));
   });
-
-  tabs.forEach((tab, i) => {
-    const active = i === activeIndex;
-    tab.classList.toggle("is-active", active);
-    tab.setAttribute("aria-selected", String(active));
-  });
-
-  const screen = SCREENS[activeIndex];
-  if (caption) {
-    const idxLabel = String(activeIndex + 1).padStart(2, "0");
-    caption.textContent = `${idxLabel} / 0${count} — ${screen.title}`;
-  }
-
-  sceneState.activeScreen = activeIndex;
-  sceneState.targetEnergy = screen.barEnergy;
-  sceneState.targetTilt = screen.ringTilt;
 }
 
-function initPhoneShowcase() {
+/* Platform Selection (Hero, Download Hub, Install Guide) */
+function syncHeroPrimaryCta() {
+  const cta = document.getElementById("heroPrimaryCta");
+  const label = document.getElementById("heroPrimaryLabel");
+  const size = document.getElementById("heroPrimarySize");
+  const detectedEl = document.getElementById("osDetectedNote");
+
+  if (!cta || !label || !size) return;
+
+  if (activePlatform === "android") {
+    const asset = currentReleaseAssets.androidPrimary;
+    cta.href = safeReleaseUrl(asset.browser_download_url);
+    label.textContent = "Download APK";
+    size.textContent = formatMB(asset.size);
+  } else {
+    const asset = currentReleaseAssets.windowsSetup;
+    cta.href = safeReleaseUrl(asset.browser_download_url);
+    label.textContent = "Download for Windows";
+    size.textContent = formatMB(asset.size);
+  }
+
+  if (detectedEl) {
+    if (detectedOS === activePlatform) {
+      detectedEl.textContent = "Detected for this device";
+    } else if (detectedOS === "android") {
+      detectedEl.textContent = "Android detected";
+    } else if (detectedOS === "windows") {
+      detectedEl.textContent = "Windows detected";
+    } else {
+      detectedEl.textContent = "";
+    }
+  }
+}
+
+function setSelectedPlatform(platform) {
+  activePlatform = platform === "android" ? "android" : "windows";
+
+  document.querySelectorAll("[data-platform-switch]").forEach((btn) => {
+    const active = btn.dataset.platformSwitch === activePlatform;
+    btn.classList.toggle("is-active", active);
+    btn.setAttribute("aria-pressed", String(active));
+  });
+
+  document.querySelectorAll("[data-hub-platform]").forEach((btn) => {
+    const active = btn.dataset.hubPlatform === activePlatform;
+    btn.classList.toggle("is-active", active);
+    btn.setAttribute("aria-selected", String(active));
+  });
+
+  const winHub = document.getElementById("hubPanelWindows");
+  const andHub = document.getElementById("hubPanelAndroid");
+  if (winHub) winHub.hidden = activePlatform !== "windows";
+  if (andHub) andHub.hidden = activePlatform !== "android";
+
+  document.querySelectorAll("[data-install-platform]").forEach((btn) => {
+    const active = btn.dataset.installPlatform === activePlatform;
+    btn.classList.toggle("is-active", active);
+    btn.setAttribute("aria-pressed", String(active));
+  });
+
+  const winInstall = document.getElementById("installWindowsPanel");
+  const andInstall = document.getElementById("installAndroidPanel");
+  if (winInstall) winInstall.hidden = activePlatform !== "windows";
+  if (andInstall) andInstall.hidden = activePlatform !== "android";
+
+  syncHeroPrimaryCta();
+}
+
+function initPlatformSwitching() {
+  detectedOS = detectVisitorOS();
+  setSelectedPlatform(detectedOS === "android" ? "android" : "windows");
+
+  document.querySelectorAll("[data-platform-switch]").forEach((btn) => {
+    btn.addEventListener("click", () => setSelectedPlatform(btn.dataset.platformSwitch));
+  });
+  document.querySelectorAll("[data-hub-platform]").forEach((btn) => {
+    btn.addEventListener("click", () => setSelectedPlatform(btn.dataset.hubPlatform));
+  });
+  document.querySelectorAll("[data-install-platform]").forEach((btn) => {
+    btn.addEventListener("click", () => setSelectedPlatform(btn.dataset.installPlatform));
+  });
+}
+
+/* Synchronized 3D Hardware Showcase */
+function setActiveScreen(index, useVT = true) {
+  const count = SCREENS.length;
+  const nextIdx = ((index % count) + count) % count;
+  const changed = nextIdx !== activeIndex;
+  activeIndex = nextIdx;
+
+  const update = () => {
+    const laptopImg = document.getElementById("laptopScreenImg");
+    const track = document.getElementById("screenTrack");
+    const tabs = document.querySelectorAll(".screen-tab");
+    const slides = document.querySelectorAll(".screen-slide");
+    const caption = document.getElementById("showcaseCaption");
+    const screen = SCREENS[activeIndex];
+
+    if (laptopImg) {
+      laptopImg.src = screen.desktopSrc;
+      laptopImg.alt = screen.desktopAlt;
+    }
+
+    if (track) {
+      track.style.transform = `translate3d(-${activeIndex * 100}%, 0, 0)`;
+    }
+
+    slides.forEach((slide, i) => {
+      slide.classList.toggle("is-active", i === activeIndex);
+    });
+
+    tabs.forEach((tab, i) => {
+      const active = i === activeIndex;
+      tab.classList.toggle("is-active", active);
+      tab.setAttribute("aria-selected", String(active));
+    });
+
+    if (caption) {
+      const idxLabel = String(activeIndex + 1).padStart(2, "0");
+      caption.textContent = `${idxLabel} / 0${count} \u00B7 ${screen.title}`;
+    }
+
+    sceneState.activeScreen = activeIndex;
+    sceneState.targetEnergy = screen.barEnergy;
+    sceneState.targetTilt = screen.ringTilt;
+  };
+
+  if (useVT && changed) {
+    const laptopImg = document.getElementById("laptopScreenImg");
+    if (laptopImg) laptopImg.style.viewTransitionName = "laptop-screen";
+    const phoneEl = document.getElementById("phoneScreen");
+    if (phoneEl) phoneEl.style.viewTransitionName = "phone-screen";
+
+    if (!REDUCED_MOTION && typeof document.startViewTransition === "function") {
+      const vt = document.startViewTransition(() => update());
+      vt.ready.catch(() => {});
+      vt.finished.finally(() => {
+        if (laptopImg) laptopImg.style.viewTransitionName = "";
+        if (phoneEl) phoneEl.style.viewTransitionName = "";
+      });
+    } else {
+      update();
+      if (laptopImg) laptopImg.style.viewTransitionName = "";
+      if (phoneEl) phoneEl.style.viewTransitionName = "";
+    }
+  } else {
+    update();
+  }
+}
+
+function initHardwareShowcase() {
+  const stage = document.getElementById("hardwareStage");
+  const parallaxEl = document.getElementById("hardwareParallax");
+  const laptopBtn = document.getElementById("laptopScreenBtn");
   const screenEl = document.getElementById("phoneScreen");
   const track = document.getElementById("screenTrack");
   const tabs = document.querySelectorAll(".screen-tab");
   const expandBtn = document.getElementById("screenExpandBtn");
-  const tiltEl = document.getElementById("phoneTilt");
   const heroEl = document.getElementById("overview");
+  const modeBtns = document.querySelectorAll("[data-device-mode]");
+  const motionBtn = document.getElementById("motionToggleBtn");
+  const motionLabel = document.getElementById("motionToggleLabel");
 
+  /* All | Windows PC | Android view toggle */
+  modeBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const mode = btn.dataset.deviceMode;
+      if (!stage || !mode) return;
+      runWithViewTransition(() => {
+        stage.setAttribute("data-device-mode", mode);
+        modeBtns.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle("is-active", active);
+          b.setAttribute("aria-pressed", String(active));
+        });
+      });
+    });
+  });
+
+  /* Accessible Pause/Play control for the spinning 3D precision disc */
+  if (motionBtn && motionLabel) {
+    const syncMotionBtn = () => {
+      motionLabel.textContent = sceneState.paused ? "Play" : "Pause";
+      motionBtn.setAttribute(
+        "aria-label",
+        sceneState.paused ? "Resume spinning background disc" : "Pause spinning background disc"
+      );
+      const svgPath = motionBtn.querySelector("path");
+      if (svgPath) {
+        svgPath.setAttribute(
+          "d",
+          sceneState.paused ? "M3.25 2l6.5 4-6.5 4V2z" : "M3.25 2.25v7.5M8.75 2.25v7.5"
+        );
+      }
+    };
+    syncMotionBtn();
+    motionBtn.addEventListener("click", () => {
+      sceneState.paused = !sceneState.paused;
+      syncMotionBtn();
+    });
+  }
+
+  /* 01 / 04 screen switcher tabs */
   tabs.forEach((tab) => {
     tab.addEventListener("click", () => {
       const idx = Number(tab.dataset.tabIndex);
-      if (!Number.isNaN(idx)) setActiveScreen(idx);
+      if (!Number.isNaN(idx)) setActiveScreen(idx, true);
     });
   });
+
+  if (laptopBtn) {
+    laptopBtn.addEventListener("click", () => openLightbox("desktop", activeIndex));
+  }
 
   if (expandBtn) {
     expandBtn.addEventListener("click", (e) => {
       e.stopPropagation();
-      openLightbox(activeIndex);
+      openLightbox("mobile", activeIndex);
     });
   }
 
+  /* Touch swipe + keyboard controls on foreground 3D phone screen */
   if (screenEl && track) {
     let startX = 0;
     let deltaX = 0;
@@ -235,7 +534,7 @@ function initPhoneShowcase() {
       try {
         screenEl.setPointerCapture(e.pointerId);
       } catch {
-        // Ignore if pointer capture is unavailable
+        // Ignore if unavailable
       }
     });
 
@@ -251,15 +550,15 @@ function initPhoneShowcase() {
       if (!dragging || (activePointerId !== null && e.pointerId !== activePointerId)) return;
       dragging = false;
       track.classList.remove("is-dragging");
-      const threshold = Math.max(38, screenEl.clientWidth * 0.16);
+      const threshold = Math.max(32, screenEl.clientWidth * 0.16);
       if (deltaX <= -threshold) {
-        setActiveScreen(activeIndex + 1);
+        setActiveScreen(activeIndex + 1, false);
       } else if (deltaX >= threshold) {
-        setActiveScreen(activeIndex - 1);
+        setActiveScreen(activeIndex - 1, false);
       } else {
-        setActiveScreen(activeIndex);
+        setActiveScreen(activeIndex, false);
         if (!moved && e.type === "pointerup") {
-          openLightbox(activeIndex);
+          openLightbox("mobile", activeIndex);
         }
       }
       deltaX = 0;
@@ -272,49 +571,54 @@ function initPhoneShowcase() {
     screenEl.addEventListener("keydown", (e) => {
       if (e.key === "ArrowRight") {
         e.preventDefault();
-        setActiveScreen(activeIndex + 1);
+        setActiveScreen(activeIndex + 1, true);
       } else if (e.key === "ArrowLeft") {
         e.preventDefault();
-        setActiveScreen(activeIndex - 1);
+        setActiveScreen(activeIndex - 1, true);
       } else if (e.key === "Enter" || e.key === " ") {
         e.preventDefault();
-        openLightbox(activeIndex);
+        openLightbox("mobile", activeIndex);
       }
     });
   }
 
-  /* Smooth damped mouse tilt for desktop & responsive fallback */
-  if (tiltEl && heroEl && !REDUCED_MOTION) {
-    let targetRX = 2;
-    let targetRY = window.innerWidth > 1024 ? -8 : 0;
+  /* Tightly clamped damped 3D depth parallax for desktop pointer */
+  if (parallaxEl && heroEl && !REDUCED_MOTION) {
+    const restRY = () => (window.innerWidth > 1080 ? -6.5 : 0);
+    const restRX = () => (window.innerWidth > 1080 ? 2.8 : 0);
+    let targetRX = restRX();
+    let targetRY = restRY();
     let curRX = targetRX;
     let curRY = targetRY;
-    let isHovered = false;
+    let curPX = 0;
+    let curPY = 0;
     let heroVisible = true;
-
-    const restRY = () => (window.innerWidth > 1024 ? -8 : 0);
+    let hovering = false;
 
     window.addEventListener("resize", () => {
-      if (!isHovered) targetRY = restRY();
+      if (!hovering) {
+        targetRX = restRX();
+        targetRY = restRY();
+      }
     });
 
     heroEl.addEventListener("pointermove", (e) => {
-      if (e.pointerType !== "mouse") return;
+      if (e.pointerType !== "mouse" || window.innerWidth <= 760) return;
       const rect = heroEl.getBoundingClientRect();
-      const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
-      const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
-      sceneState.pointerX = Math.max(-1, Math.min(1, nx));
-      sceneState.pointerY = Math.max(-1, Math.min(1, ny));
-      isHovered = true;
-      targetRY = restRY() + sceneState.pointerX * 9.5;
-      targetRX = 1.5 - sceneState.pointerY * 6.5;
+      const nx = Math.max(-1, Math.min(1, ((e.clientX - rect.left) / rect.width - 0.5) * 2));
+      const ny = Math.max(-1, Math.min(1, ((e.clientY - rect.top) / rect.height - 0.5) * 2));
+      sceneState.pointerX = nx;
+      sceneState.pointerY = ny;
+      hovering = true;
+      targetRY = restRY() + nx * 6.5;
+      targetRX = restRX() - ny * 4.5;
     });
 
     heroEl.addEventListener("pointerleave", () => {
-      isHovered = false;
+      hovering = false;
       sceneState.pointerX = 0;
       sceneState.pointerY = 0;
-      targetRX = 2;
+      targetRX = restRX();
       targetRY = restRY();
     });
 
@@ -328,9 +632,15 @@ function initPhoneShowcase() {
 
     const tickTilt = () => {
       if (heroVisible && !document.hidden) {
-        curRX += (targetRX - curRX) * 0.075;
-        curRY += (targetRY - curRY) * 0.075;
-        tiltEl.style.transform = `rotateX(${curRX.toFixed(3)}deg) rotateY(${curRY.toFixed(3)}deg)`;
+        curRX += (targetRX - curRX) * 0.08;
+        curRY += (targetRY - curRY) * 0.08;
+        curPX += (sceneState.pointerX * 9 - curPX) * 0.08;
+        curPY += (sceneState.pointerY * 6 - curPY) * 0.08;
+
+        parallaxEl.style.setProperty("--tilt-rx", `${curRX.toFixed(3)}deg`);
+        parallaxEl.style.setProperty("--tilt-ry", `${curRY.toFixed(3)}deg`);
+        parallaxEl.style.setProperty("--par-x", `${curPX.toFixed(2)}px`);
+        parallaxEl.style.setProperty("--par-y", `${curPY.toFixed(2)}px`);
       }
       window.requestAnimationFrame(tickTilt);
     };
@@ -338,68 +648,100 @@ function initPhoneShowcase() {
   }
 }
 
-/* ── Fullscreen Lightbox ───────────────────────────────────────────────── */
-function updateLightboxView(index) {
+/* Native <dialog> Fullscreen Lightbox */
+function updateLightboxView(platform, index) {
+  lightboxPlatform = platform === "mobile" ? "mobile" : "desktop";
   const count = SCREENS.length;
-  const idx = ((index % count) + count) % count;
-  setActiveScreen(idx);
+  lightboxIndex = ((index % count) + count) % count;
+  const screen = SCREENS[lightboxIndex];
 
-  const screen = SCREENS[idx];
   const img = document.getElementById("lightboxImg");
+  const frame = document.getElementById("lightboxFrame");
+  const platBadge = document.getElementById("lightboxPlatform");
   const counter = document.getElementById("lightboxCounter");
   const title = document.getElementById("lightboxTitle");
   const caption = document.getElementById("lightboxCaption");
 
-  if (img) {
-    img.src = screen.src;
-    img.alt = `Lyra ${screen.title} screen`;
+  const isDesktop = lightboxPlatform === "desktop";
+
+  if (frame) {
+    frame.classList.toggle("is-desktop", isDesktop);
+    frame.classList.toggle("is-mobile", !isDesktop);
   }
-  if (counter) counter.textContent = `${String(idx + 1).padStart(2, "0")} / 0${count}`;
-  if (title) title.textContent = screen.title;
-  if (caption) caption.textContent = screen.caption;
+
+  if (img) {
+    img.src = isDesktop ? screen.desktopSrc : screen.mobileSrc;
+    img.alt = isDesktop ? screen.desktopAlt : `Lyra Android ${screen.mobileTitle} screen`;
+    img.width = isDesktop ? 2880 : 461;
+    img.height = isDesktop ? 1800 : 1024;
+  }
+
+  if (platBadge) platBadge.textContent = isDesktop ? "WINDOWS PC" : "ANDROID";
+  if (counter) counter.textContent = `${String(lightboxIndex + 1).padStart(2, "0")} / 0${count}`;
+  if (title) title.textContent = isDesktop ? screen.desktopTitle : screen.mobileTitle;
+  if (caption) caption.textContent = isDesktop ? screen.desktopCaption : screen.mobileCaption;
+
+  document.querySelectorAll("[data-lightbox-plat]").forEach((btn) => {
+    const active = btn.dataset.lightboxPlat === lightboxPlatform;
+    btn.classList.toggle("is-active", active);
+    btn.setAttribute("aria-pressed", String(active));
+  });
+
+  setActiveScreen(lightboxIndex, false);
 }
 
-function openLightbox(index) {
-  const box = document.getElementById("lightbox");
+function openLightbox(platform, index) {
+  const dialog = document.getElementById("lightbox");
   const closeBtn = document.getElementById("lightboxCloseBtn");
-  if (!box) return;
+  if (!dialog) return;
 
   lastFocusedBeforeLightbox = document.activeElement;
-  updateLightboxView(index);
-  box.hidden = false;
-  document.body.style.overflow = "hidden";
+  updateLightboxView(platform, index);
+
+  if (typeof dialog.showModal === "function") {
+    if (!dialog.open) dialog.showModal();
+  } else {
+    dialog.setAttribute("open", "");
+  }
   if (closeBtn) closeBtn.focus();
 }
 
-function closeLightbox() {
-  const box = document.getElementById("lightbox");
-  if (!box || box.hidden) return;
-  box.hidden = true;
-  document.body.style.overflow = "";
-  if (lastFocusedBeforeLightbox && typeof lastFocusedBeforeLightbox.focus === "function") {
-    lastFocusedBeforeLightbox.focus();
-  }
-}
-
 function initLightbox() {
-  const box = document.getElementById("lightbox");
+  const dialog = document.getElementById("lightbox");
   const prevBtn = document.getElementById("lightboxPrevBtn");
   const nextBtn = document.getElementById("lightboxNextBtn");
   const frame = document.getElementById("lightboxFrame");
+  if (!dialog) return;
 
-  document.querySelectorAll("[data-lightbox-open]").forEach((btn) => {
+  document.querySelectorAll("[data-lightbox-platform][data-lightbox-index]").forEach((btn) => {
     btn.addEventListener("click", () => {
-      const idx = Number(btn.dataset.lightboxOpen);
-      if (!Number.isNaN(idx)) openLightbox(idx);
+      const plat = btn.dataset.lightboxPlatform;
+      const idx = Number(btn.dataset.lightboxIndex);
+      if (!Number.isNaN(idx)) openLightbox(plat, idx);
     });
   });
 
-  document.querySelectorAll("[data-lightbox-close]").forEach((el) => {
-    el.addEventListener("click", closeLightbox);
+  document.querySelectorAll("[data-lightbox-plat]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      updateLightboxView(btn.dataset.lightboxPlat, lightboxIndex);
+    });
   });
 
-  if (prevBtn) prevBtn.addEventListener("click", () => updateLightboxView(activeIndex - 1));
-  if (nextBtn) nextBtn.addEventListener("click", () => updateLightboxView(activeIndex + 1));
+  if (prevBtn) prevBtn.addEventListener("click", () => updateLightboxView(lightboxPlatform, lightboxIndex - 1));
+  if (nextBtn) nextBtn.addEventListener("click", () => updateLightboxView(lightboxPlatform, lightboxIndex + 1));
+
+  /* Backdrop click fallback where closedby="any" is unsupported */
+  dialog.addEventListener("click", (e) => {
+    if (e.target === dialog && typeof dialog.close === "function") {
+      dialog.close();
+    }
+  });
+
+  dialog.addEventListener("close", () => {
+    if (lastFocusedBeforeLightbox && typeof lastFocusedBeforeLightbox.focus === "function") {
+      lastFocusedBeforeLightbox.focus();
+    }
+  });
 
   if (frame) {
     let startX = 0;
@@ -408,157 +750,252 @@ function initLightbox() {
     });
     frame.addEventListener("pointerup", (e) => {
       const dx = e.clientX - startX;
-      if (dx <= -42) updateLightboxView(activeIndex + 1);
-      else if (dx >= 42) updateLightboxView(activeIndex - 1);
+      if (dx <= -42) updateLightboxView(lightboxPlatform, lightboxIndex + 1);
+      else if (dx >= 42) updateLightboxView(lightboxPlatform, lightboxIndex - 1);
     });
   }
 
   document.addEventListener("keydown", (e) => {
-    if (!box || box.hidden) return;
-    if (e.key === "Escape") closeLightbox();
-    else if (e.key === "ArrowLeft") updateLightboxView(activeIndex - 1);
-    else if (e.key === "ArrowRight") updateLightboxView(activeIndex + 1);
+    if (!dialog.open) return;
+    if (e.key === "ArrowLeft") updateLightboxView(lightboxPlatform, lightboxIndex - 1);
+    else if (e.key === "ArrowRight") updateLightboxView(lightboxPlatform, lightboxIndex + 1);
   });
 }
 
-/* ── Live GitHub Releases Hub ──────────────────────────────────────────── */
+/* Safe Markdown-subset renderer for GitHub Release Notes (safe DOM nodes only) */
+function appendInlineFormatted(parent, rawText) {
+  const tokenRegex = /(\*\*[^*]+\*\*|`[^`]+`)/g;
+  let lastIdx = 0;
+  let match;
+  while ((match = tokenRegex.exec(rawText)) !== null) {
+    if (match.index > lastIdx) {
+      parent.appendChild(document.createTextNode(rawText.slice(lastIdx, match.index)));
+    }
+    const token = match[0];
+    if (token.startsWith("**") && token.endsWith("**")) {
+      const strong = document.createElement("strong");
+      strong.className = "rn-strong";
+      strong.textContent = token.slice(2, -2);
+      parent.appendChild(strong);
+    } else if (token.startsWith("`") && token.endsWith("`")) {
+      const code = document.createElement("code");
+      code.className = "rn-code";
+      code.textContent = token.slice(1, -1);
+      parent.appendChild(code);
+    }
+    lastIdx = tokenRegex.lastIndex;
+  }
+  if (lastIdx < rawText.length) {
+    parent.appendChild(document.createTextNode(rawText.slice(lastIdx)));
+  }
+}
+
+function renderSafeReleaseNotes(bodyText, container) {
+  if (!container) return;
+  container.replaceChildren();
+  const lines = String(bodyText || FALLBACK_RELEASE.body).split(/\r?\n/);
+  let currentList = null;
+
+  for (const rawLine of lines) {
+    const line = rawLine.trim();
+    if (!line) {
+      currentList = null;
+      continue;
+    }
+
+    if (line.startsWith("### ") || line.startsWith("## ") || line.startsWith("# ")) {
+      currentList = null;
+      const heading = document.createElement("p");
+      heading.className = "rn-heading";
+      heading.textContent = line.replace(/^#{1,3}\s+/, "");
+      container.appendChild(heading);
+    } else if (line.startsWith("- ") || line.startsWith("* ")) {
+      if (!currentList) {
+        currentList = document.createElement("ul");
+        currentList.className = "rn-list";
+        container.appendChild(currentList);
+      }
+      const li = document.createElement("li");
+      appendInlineFormatted(li, line.slice(2));
+      currentList.appendChild(li);
+    } else {
+      currentList = null;
+      const p = document.createElement("p");
+      appendInlineFormatted(p, line);
+      container.appendChild(p);
+    }
+  }
+}
+
+/* Live GitHub Releases Hub */
 function renderRelease(release, sourceLabel) {
   const tag = release.tag_name || FALLBACK_RELEASE.tag_name;
+  const upperTag = tag.toUpperCase();
   const dateStr = formatDate(release.published_at || FALLBACK_RELEASE.published_at);
   const assets = Array.isArray(release.assets) ? release.assets : FALLBACK_RELEASE.assets;
 
-  const findAsset = (name) =>
+  const findWinSetup = () =>
+    assets.find((a) => a.name && /^Lyra-v.*-Windows-Setup\.exe$/i.test(a.name)) ||
+    FALLBACK_RELEASE.assets[0];
+  const findWinPortable = () =>
+    assets.find((a) => a.name && /^Lyra-v.*-Windows-Portable\.zip$/i.test(a.name)) ||
+    FALLBACK_RELEASE.assets[1];
+  const findByName = (name) =>
     assets.find((a) => a.name === name) ||
     FALLBACK_RELEASE.assets.find((a) => a.name === name);
 
-  const primary =
-    findAsset("app-arm64-v8a-release.apk") ||
+  const winSetup = findWinSetup();
+  const winPortable = findWinPortable();
+  const androidPrimary =
+    findByName("app-arm64-v8a-release.apk") ||
     assets.find((a) => a.name && a.name.endsWith(".apk")) ||
-    FALLBACK_RELEASE.assets[0];
+    FALLBACK_RELEASE.assets[2];
 
+  currentReleaseAssets = { windowsSetup: winSetup, windowsPortable: winPortable, androidPrimary };
+
+  /* Update global version labels & eyebrow */
   document.querySelectorAll("[data-release-version]").forEach((el) => {
     el.textContent = tag;
   });
   document.querySelectorAll("[data-release-date]").forEach((el) => {
     el.textContent = dateStr;
   });
-  document.querySelectorAll("[data-primary-download]").forEach((el) => {
-    el.href = primary.browser_download_url;
-  });
-  document.querySelectorAll("[data-primary-size]").forEach((el) => {
-    el.textContent = formatMB(primary.size);
-  });
+  const eyebrow = document.getElementById("heroEyebrow");
+  if (eyebrow) eyebrow.textContent = `LYRA FOR WINDOWS & ANDROID // ${upperTag}`;
 
-  const primarySizeDisplay = document.getElementById("primarySizeDisplay");
-  const primaryFilename = document.getElementById("primaryFilename");
-  const primaryChecksum = document.getElementById("primaryChecksum");
-  const primaryCopyBtn = document.getElementById("primaryCopyBtn");
-  const releaseNotesLink = document.getElementById("releaseNotesLink");
+  const notesSummary = document.getElementById("releaseNotesSummary");
+  if (notesSummary) notesSummary.textContent = `Release notes for ${tag}`;
+
+  const notesLink = document.getElementById("releaseNotesLink");
+  if (notesLink) notesLink.href = safeReleaseUrl(release.html_url || FALLBACK_RELEASE.html_url);
+
   const statusEl = document.getElementById("releaseStatus");
-
-  if (primarySizeDisplay) primarySizeDisplay.textContent = formatMB(primary.size);
-  if (primaryFilename) primaryFilename.textContent = primary.name;
-  if (releaseNotesLink && release.html_url) releaseNotesLink.href = release.html_url;
   if (statusEl) statusEl.textContent = sourceLabel;
 
-  const primaryHash = stripDigestPrefix(primary.digest);
-  if (primaryChecksum) primaryChecksum.textContent = truncateHash(primaryHash);
-  if (primaryCopyBtn) {
-    primaryCopyBtn.dataset.copyDigest = primaryHash;
-    primaryCopyBtn.hidden = !primaryHash;
-  }
+  /* Windows Setup card */
+  const wsName = document.getElementById("winSetupFilename");
+  const wsSize = document.getElementById("winSetupSize");
+  const wsDl = document.getElementById("winSetupDownloadBtn");
+  const wsHashEl = document.getElementById("winSetupChecksum");
+  const wsCopy = document.getElementById("winSetupCopyBtn");
+  const wsRow = document.getElementById("winSetupChecksumRow");
+  if (wsName) wsName.textContent = winSetup.name;
+  if (wsSize) wsSize.textContent = formatMB(winSetup.size);
+  if (wsDl) wsDl.href = safeReleaseUrl(winSetup.browser_download_url);
+  const wsDigest = stripDigestPrefix(winSetup.digest);
+  if (wsRow) wsRow.hidden = !wsDigest;
+  if (wsHashEl && wsDigest) wsHashEl.textContent = truncateHash(wsDigest);
+  if (wsCopy) wsCopy.dataset.copyDigest = wsDigest;
 
-  /* Secondary drawer variants: always prioritize universal & armeabi-v7a, plus x86_64 if present */
+  /* Windows Portable card */
+  const wpName = document.getElementById("winPortableFilename");
+  const wpSize = document.getElementById("winPortableSize");
+  const wpDl = document.getElementById("winPortableDownloadBtn");
+  const wpHashEl = document.getElementById("winPortableChecksum");
+  const wpCopy = document.getElementById("winPortableCopyBtn");
+  const wpRow = document.getElementById("winPortableChecksumRow");
+  if (wpName) wpName.textContent = winPortable.name;
+  if (wpSize) wpSize.textContent = formatMB(winPortable.size);
+  if (wpDl) wpDl.href = safeReleaseUrl(winPortable.browser_download_url);
+  const wpDigest = stripDigestPrefix(winPortable.digest);
+  if (wpRow) wpRow.hidden = !wpDigest;
+  if (wpHashEl && wpDigest) wpHashEl.textContent = `SHA-256 ${truncateHash(wpDigest)}`;
+  if (wpCopy) wpCopy.dataset.copyDigest = wpDigest;
+
+  /* Android Primary card */
+  const apName = document.getElementById("androidPrimaryFilename");
+  const apSize = document.getElementById("androidPrimarySize");
+  const apDl = document.getElementById("androidPrimaryDownloadBtn");
+  const apHashEl = document.getElementById("androidPrimaryChecksum");
+  const apCopy = document.getElementById("androidPrimaryCopyBtn");
+  const apRow = document.getElementById("androidPrimaryChecksumRow");
+  if (apName) apName.textContent = androidPrimary.name;
+  if (apSize) apSize.textContent = formatMB(androidPrimary.size);
+  if (apDl) apDl.href = safeReleaseUrl(androidPrimary.browser_download_url);
+  const apDigest = stripDigestPrefix(androidPrimary.digest);
+  if (apRow) apRow.hidden = !apDigest;
+  if (apHashEl && apDigest) apHashEl.textContent = truncateHash(apDigest);
+  if (apCopy) apCopy.dataset.copyDigest = apDigest;
+
+  /* Android Secondary builds drawer */
   const variantOrder = [
     "app-universal-release.apk",
     "app-armeabi-v7a-release.apk",
     "app-x86_64-release.apk",
   ];
   const variants = variantOrder
-    .map((name) => findAsset(name))
-    .filter((asset) => asset && asset.name !== primary.name);
+    .map((name) => findByName(name))
+    .filter((asset) => asset && asset.name !== androidPrimary.name);
 
   const list = document.getElementById("variantList");
-  if (!list) return;
-  list.replaceChildren();
+  if (list) {
+    list.replaceChildren();
+    variants.forEach((asset) => {
+      const row = document.createElement("div");
+      row.className = "variant-row";
 
-  variants.forEach((asset) => {
-    const row = document.createElement("div");
-    row.className = "variant-row";
+      const info = document.createElement("div");
+      const nameEl = document.createElement("div");
+      nameEl.className = "mono variant-name";
+      nameEl.textContent = asset.name;
 
-    const info = document.createElement("div");
-    const nameEl = document.createElement("div");
-    nameEl.className = "mono variant-name";
-    nameEl.textContent = asset.name;
+      const noteEl = document.createElement("p");
+      noteEl.className = "variant-note";
+      noteEl.textContent = ANDROID_DESCRIPTIONS[asset.name] || "Android release APK";
 
-    const noteEl = document.createElement("p");
-    noteEl.className = "variant-note";
-    noteEl.textContent = ASSET_DESCRIPTIONS[asset.name] || "Android release APK";
+      info.appendChild(nameEl);
+      info.appendChild(noteEl);
 
-    info.appendChild(nameEl);
-    info.appendChild(noteEl);
+      const hash = stripDigestPrefix(asset.digest);
+      if (hash) {
+        const digestWrap = document.createElement("div");
+        digestWrap.className = "variant-digest mono";
 
-    const hash = stripDigestPrefix(asset.digest);
-    if (hash) {
-      const digestWrap = document.createElement("div");
-      digestWrap.className = "variant-digest mono";
+        const digestCode = document.createElement("span");
+        digestCode.textContent = `SHA-256 ${truncateHash(hash)}`;
 
-      const digestCode = document.createElement("span");
-      digestCode.textContent = `SHA-256 ${truncateHash(hash)}`;
+        const copyBtn = document.createElement("button");
+        copyBtn.type = "button";
+        copyBtn.className = "mono copy-btn";
+        copyBtn.dataset.copyDigest = hash;
+        copyBtn.textContent = "Copy";
 
-      const copyBtn = document.createElement("button");
-      copyBtn.type = "button";
-      copyBtn.className = "mono copy-btn";
-      copyBtn.dataset.copyDigest = hash;
-      copyBtn.textContent = "Copy";
+        digestWrap.appendChild(digestCode);
+        digestWrap.appendChild(copyBtn);
+        info.appendChild(digestWrap);
+      }
 
-      digestWrap.appendChild(digestCode);
-      digestWrap.appendChild(copyBtn);
-      info.appendChild(digestWrap);
-    }
+      const sizeEl = document.createElement("span");
+      sizeEl.className = "mono variant-size";
+      sizeEl.textContent = formatMB(asset.size);
 
-    const sizeEl = document.createElement("span");
-    sizeEl.className = "mono variant-size";
-    sizeEl.textContent = formatMB(asset.size);
+      const dlBtn = document.createElement("a");
+      dlBtn.href = safeReleaseUrl(asset.browser_download_url);
+      dlBtn.className = "btn btn-ghost variant-dl";
+      dlBtn.textContent = "Download";
 
-    const dlBtn = document.createElement("a");
-    dlBtn.href = asset.browser_download_url;
-    dlBtn.className = "btn btn-ghost variant-dl";
-    dlBtn.textContent = "Download";
+      row.appendChild(info);
+      row.appendChild(sizeEl);
+      row.appendChild(dlBtn);
+      list.appendChild(row);
+    });
+  }
 
-    row.appendChild(info);
-    row.appendChild(sizeEl);
-    row.appendChild(dlBtn);
-    list.appendChild(row);
-  });
+  /* Safe DOM release notes */
+  renderSafeReleaseNotes(release.body, document.getElementById("releaseNotesContent"));
+
+  syncHeroPrimaryCta();
 }
 
 function initReleaseHub() {
-  /* Bind copy button delegation once */
   document.addEventListener("click", (e) => {
     const btn = e.target.closest("[data-copy-digest]");
     if (!btn) return;
     copyText(btn.dataset.copyDigest, btn);
   });
 
-  /* Drawer toggle */
-  const toggle = document.getElementById("abiDrawerToggle");
-  const panel = document.getElementById("abiDrawerPanel");
-  const actionText = document.getElementById("drawerActionText");
+  renderRelease(FALLBACK_RELEASE, `Release metadata \u00B7 ${FALLBACK_RELEASE.tag_name}`);
 
-  if (toggle && panel) {
-    toggle.addEventListener("click", () => {
-      const expanded = toggle.getAttribute("aria-expanded") === "true";
-      toggle.setAttribute("aria-expanded", String(!expanded));
-      panel.hidden = expanded;
-      if (actionText) actionText.textContent = expanded ? "Show" : "Hide";
-    });
-  }
-
-  /* Render fallback immediately so CTAs are always ready */
-  renderRelease(FALLBACK_RELEASE, `Release metadata · ${FALLBACK_RELEASE.tag_name}`);
-
-  /* Fetch latest live release from GitHub API */
   const controller = new AbortController();
   const timeout = window.setTimeout(() => controller.abort(), 6500);
 
@@ -572,18 +1009,18 @@ function initReleaseHub() {
     })
     .then((data) => {
       if (data && data.tag_name && Array.isArray(data.assets) && data.assets.length > 0) {
-        renderRelease(data, `Live · GitHub Releases`);
+        renderRelease(data, "Live \u00B7 GitHub Releases");
       }
     })
     .catch(() => {
-      renderRelease(FALLBACK_RELEASE, `Fallback · ${FALLBACK_RELEASE.tag_name}`);
+      renderRelease(FALLBACK_RELEASE, `Fallback \u00B7 ${FALLBACK_RELEASE.tag_name}`);
     })
     .finally(() => {
       window.clearTimeout(timeout);
     });
 }
 
-/* ── Three.js 0.188.0 Sculptural Acoustic Rings & Bars ─────────────────── */
+/* Three.js 0.188.0 Concentric Precision Disc & Orbital Arcs */
 async function initAcousticScene() {
   const canvas = document.getElementById("acousticCanvas");
   const heroEl = document.getElementById("overview");
@@ -603,13 +1040,12 @@ async function initAcousticScene() {
     const capDPR = () => Math.min(window.devicePixelRatio || 1, isMobile() ? 1.5 : 2);
     renderer.setPixelRatio(capDPR());
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.08;
+    renderer.toneMappingExposure = 1.06;
 
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 45);
-    camera.position.set(0, 0.35, 8.8);
+    const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 45);
+    camera.position.set(0, 0.25, 9.6);
 
-    /* Procedural dark-studio environment map for crisp metallic reflections */
     const pmrem = new THREE.PMREMGenerator(renderer);
     const envScene = new THREE.Scene();
     envScene.background = new THREE.Color(0x161212);
@@ -627,112 +1063,176 @@ async function initAcousticScene() {
       envScene.add(m);
     };
 
-    addPanel(0xdcd9d4, 2.2, 8, 2.4, [0, 6.2, 3.5], [Math.PI / 2.2, 0, 0]);
-    addPanel(0x3b82f6, 2.6, 5.2, 6.0, [6.5, 1.5, 2.0], [0, -Math.PI / 2.1, 0]);
-    addPanel(0x9a9590, 1.15, 7, 5, [-6.5, -1.0, 2.5], [0, Math.PI / 2.3, 0]);
-    addPanel(0x2a2525, 0.9, 10, 4, [0, -5.8, 1.0], [-Math.PI / 2, 0, 0]);
+    addPanel(0xdcd9d4, 2.0, 9, 2.4, [0, 6.4, 3.6], [Math.PI / 2.2, 0, 0]);
+    const accentPanelMat = new THREE.MeshBasicMaterial({
+      color: new THREE.Color(ACCENT_PRESETS.cobalt.hex).multiplyScalar(2.4),
+      side: THREE.DoubleSide,
+    });
+    const accentPanel = new THREE.Mesh(new THREE.PlaneGeometry(5.5, 6.0), accentPanelMat);
+    accentPanel.position.set(6.8, 1.4, 2.2);
+    accentPanel.rotation.set(0, -Math.PI / 2.1, 0);
+    envScene.add(accentPanel);
+    addPanel(0x8e8984, 1.05, 7, 5, [-6.8, -1.0, 2.5], [0, Math.PI / 2.3, 0]);
+    addPanel(0x282323, 0.85, 10, 4, [0, -5.8, 1.0], [-Math.PI / 2, 0, 0]);
 
     const envRT = pmrem.fromScene(envScene, 0.04);
     scene.environment = envRT.texture;
     pmrem.dispose();
 
-    /* Subtle physical lights */
-    const keyLight = new THREE.DirectionalLight(0xeae6e1, 1.7);
-    keyLight.position.set(-4.2, 5.4, 6.0);
+    const keyLight = new THREE.DirectionalLight(0xeae6e1, 1.6);
+    keyLight.position.set(-4.2, 5.4, 6.2);
     scene.add(keyLight);
 
-    const cobaltRim = new THREE.DirectionalLight(0x3b82f6, 2.1);
-    cobaltRim.position.set(5.5, 1.8, -2.5);
-    scene.add(cobaltRim);
+    const accentRim = new THREE.DirectionalLight(ACCENT_PRESETS.cobalt.hex, 2.15);
+    accentRim.position.set(5.8, 1.8, -2.5);
+    scene.add(accentRim);
 
-    const fillLight = new THREE.AmbientLight(0x282323, 1.1);
+    const fillLight = new THREE.AmbientLight(0x262121, 1.05);
     scene.add(fillLight);
 
     const sculpture = new THREE.Group();
     scene.add(sculpture);
 
-    /* Shared materials */
     const brushedMetalMat = new THREE.MeshStandardMaterial({
       color: 0x3b3736,
-      metalness: 0.92,
-      roughness: 0.27,
+      metalness: 0.9,
+      roughness: 0.28,
+    });
+
+    const grooveMat = new THREE.MeshStandardMaterial({
+      color: 0x262222,
+      metalness: 0.72,
+      roughness: 0.44,
     });
 
     const smokedGlassMat = new THREE.MeshPhysicalMaterial({
-      color: 0x1c1919,
-      metalness: 0.48,
-      roughness: 0.14,
+      color: 0x1b1818,
+      metalness: 0.44,
+      roughness: 0.16,
       transparent: true,
-      opacity: 0.48,
+      opacity: 0.46,
       clearcoat: 1.0,
       clearcoatRoughness: 0.12,
     });
 
-    const cobaltRingMat = new THREE.MeshStandardMaterial({
-      color: 0x3b82f6,
-      emissive: 0x1e4ea8,
-      emissiveIntensity: 0.48,
-      metalness: 0.72,
+    const accentMat = new THREE.MeshStandardMaterial({
+      color: ACCENT_PRESETS.cobalt.hex,
+      emissive: ACCENT_PRESETS.cobalt.emissive,
+      emissiveIntensity: 0.52,
+      metalness: 0.7,
       roughness: 0.22,
     });
 
-    /* Concentric sculptural acoustic rings */
-    const outerRing = new THREE.Mesh(new THREE.TorusGeometry(2.95, 0.075, 22, 128), brushedMetalMat);
-    outerRing.rotation.set(0.42, -0.35, 0);
-    sculpture.add(outerRing);
+    /* Outer precision ring + micro-grooves */
+    const outerGroup = new THREE.Group();
+    outerGroup.rotation.set(0.38, -0.32, 0);
+    sculpture.add(outerGroup);
 
-    const outerBevel = new THREE.Mesh(new THREE.TorusGeometry(2.74, 0.018, 12, 128), brushedMetalMat);
-    outerRing.add(outerBevel);
+    const outerRing = new THREE.Mesh(new THREE.TorusGeometry(3.55, 0.068, 20, 144), brushedMetalMat);
+    outerGroup.add(outerRing);
 
-    const glassRing = new THREE.Mesh(new THREE.TorusGeometry(2.38, 0.115, 24, 120), smokedGlassMat);
-    glassRing.rotation.set(-0.28, 0.48, 0.12);
-    sculpture.add(glassRing);
-
-    const rimHairline = new THREE.Mesh(new THREE.TorusGeometry(2.05, 0.016, 12, 128), cobaltRingMat);
-    rimHairline.rotation.set(0.18, -0.15, 0);
-    sculpture.add(rimHairline);
-
-    /* Radial precision audio bars (single InstancedMesh draw call) */
-    const barCount = 72;
-    const barRadius = 1.98;
-    const barGeo = new THREE.BoxGeometry(0.028, 1, 0.048);
-    const barMat = new THREE.MeshStandardMaterial({
-      color: 0x5c5754,
-      metalness: 0.85,
-      roughness: 0.28,
+    [3.38, 3.24, 3.12, 2.98, 2.86].forEach((radius, idx) => {
+      const groove = new THREE.Mesh(
+        new THREE.TorusGeometry(radius, idx % 2 === 0 ? 0.009 : 0.0055, 8, 144),
+        grooveMat
+      );
+      outerGroup.add(groove);
     });
-    const barsMesh = new THREE.InstancedMesh(barGeo, barMat, barCount);
-    const barGroup = new THREE.Group();
-    barGroup.rotation.set(0.18, -0.15, 0);
-    barGroup.add(barsMesh);
-    sculpture.add(barGroup);
 
-    const barAccentColor = new THREE.Color(0x3b82f6);
-    const barBaseColor = new THREE.Color(0x524e4c);
-    const tmpColor = new THREE.Color();
-    for (let i = 0; i < barCount; i++) {
-      const t = Math.pow(0.5 + 0.5 * Math.sin((i / barCount) * Math.PI * 2 - 0.6), 4);
-      tmpColor.lerpColors(barBaseColor, barAccentColor, t * 0.72);
-      barsMesh.setColorAt(i, tmpColor);
-    }
-    if (barsMesh.instanceColor) barsMesh.instanceColor.needsUpdate = true;
-
-    /* Precision dial ticks on outer ring (single InstancedMesh draw call) */
-    const tickCount = 60;
-    const tickGeo = new THREE.BoxGeometry(0.014, 0.08, 0.02);
-    const tickMesh = new THREE.InstancedMesh(tickGeo, brushedMetalMat, tickCount);
+    /* Dashed orbital ring (single InstancedMesh) */
+    const dashCount = 48;
+    const dashGeo = new THREE.BoxGeometry(0.16, 0.012, 0.016);
+    const dashMesh = new THREE.InstancedMesh(dashGeo, brushedMetalMat, dashCount);
     const dummy = new THREE.Object3D();
+    for (let i = 0; i < dashCount; i++) {
+      const a = (i / dashCount) * Math.PI * 2;
+      dummy.position.set(Math.cos(a) * 3.84, Math.sin(a) * 3.84, 0);
+      dummy.rotation.set(0, 0, a + Math.PI / 2);
+      dummy.scale.set(i % 4 === 0 ? 1.45 : 0.9, 1, 1);
+      dummy.updateMatrix();
+      dashMesh.setMatrixAt(i, dummy.matrix);
+    }
+    dashMesh.instanceMatrix.needsUpdate = true;
+    outerGroup.add(dashMesh);
+
+    /* Radial degree ticks on outer ring */
+    const tickCount = 72;
+    const tickGeo = new THREE.BoxGeometry(0.014, 0.088, 0.02);
+    const tickMesh = new THREE.InstancedMesh(tickGeo, brushedMetalMat, tickCount);
     for (let i = 0; i < tickCount; i++) {
       const a = (i / tickCount) * Math.PI * 2;
-      const major = i % 5 === 0 ? 1.55 : 0.72;
-      dummy.position.set(Math.cos(a) * 3.12, Math.sin(a) * 3.12, 0);
+      const major = i % 6 === 0 ? 1.7 : i % 3 === 0 ? 1.15 : 0.65;
+      dummy.position.set(Math.cos(a) * 3.68, Math.sin(a) * 3.68, 0);
       dummy.rotation.set(0, 0, a - Math.PI / 2);
       dummy.scale.set(1, major, 1);
       dummy.updateMatrix();
       tickMesh.setMatrixAt(i, dummy.matrix);
     }
     tickMesh.instanceMatrix.needsUpdate = true;
-    outerRing.add(tickMesh);
+    outerGroup.add(tickMesh);
+
+    /* Mid smoked-glass acoustic ring */
+    const glassRing = new THREE.Mesh(new THREE.TorusGeometry(2.68, 0.105, 22, 128), smokedGlassMat);
+    glassRing.rotation.set(-0.24, 0.42, 0.12);
+    sculpture.add(glassRing);
+
+    /* Surgical accent arc highlights rotating counter-phase */
+    const accentArcGroup = new THREE.Group();
+    accentArcGroup.rotation.set(0.18, -0.14, 0);
+    sculpture.add(accentArcGroup);
+
+    const arcA = new THREE.Mesh(
+      new THREE.TorusGeometry(3.42, 0.024, 12, 64, Math.PI * 0.46),
+      accentMat
+    );
+    accentArcGroup.add(arcA);
+
+    const arcB = new THREE.Mesh(
+      new THREE.TorusGeometry(2.34, 0.022, 12, 64, Math.PI * 0.34),
+      accentMat
+    );
+    arcB.rotation.z = Math.PI * 1.12;
+    accentArcGroup.add(arcB);
+
+    const rimHairline = new THREE.Mesh(new THREE.TorusGeometry(2.26, 0.011, 10, 128), accentMat);
+    accentArcGroup.add(rimHairline);
+
+    /* Live radial acoustic bars (single InstancedMesh draw call) */
+    const barCount = 72;
+    const barRadius = 2.18;
+    const barGeo = new THREE.BoxGeometry(0.024, 1, 0.042);
+    const barMat = new THREE.MeshStandardMaterial({
+      color: 0xffffff,
+      metalness: 0.85,
+      roughness: 0.28,
+    });
+    const barsMesh = new THREE.InstancedMesh(barGeo, barMat, barCount);
+    accentArcGroup.add(barsMesh);
+
+    const barAccentColor = new THREE.Color(ACCENT_PRESETS.cobalt.hex);
+    const barBaseColor = new THREE.Color(0x524e4c);
+    const tmpColor = new THREE.Color();
+
+    const paintBars = () => {
+      for (let i = 0; i < barCount; i++) {
+        const t = Math.pow(0.5 + 0.5 * Math.sin((i / barCount) * Math.PI * 2 - 0.6), 3.6);
+        tmpColor.lerpColors(barBaseColor, barAccentColor, t * 0.78);
+        barsMesh.setColorAt(i, tmpColor);
+      }
+      if (barsMesh.instanceColor) barsMesh.instanceColor.needsUpdate = true;
+    };
+    paintBars();
+
+    /* Hook live theme accent updates directly into the 3D scene */
+    sceneState.onAccentChange = (preset) => {
+      accentMat.color.setHex(preset.hex);
+      accentMat.emissive.setHex(preset.emissive);
+      accentRim.color.setHex(preset.hex);
+      barAccentColor.setHex(preset.hex);
+      accentPanelMat.color.setHex(preset.hex).multiplyScalar(2.2);
+      paintBars();
+      renderer.render(scene, camera);
+    };
 
     const placeSculpture = () => {
       const width = heroEl.clientWidth;
@@ -744,16 +1244,17 @@ async function initAcousticScene() {
       camera.aspect = width / height;
       camera.updateProjectionMatrix();
 
-      if (width > 1024) {
-        sculpture.position.set(2.22, 0.08, -0.35);
-        sculpture.scale.setScalar(1.0);
+      if (width > 1080) {
+        sculpture.position.set(1.92, 0.04, -0.6);
+        sculpture.scale.setScalar(0.96);
       } else if (width > 760) {
-        sculpture.position.set(0.0, -0.95, -0.8);
-        sculpture.scale.setScalar(0.92);
+        sculpture.position.set(0.0, -0.95, -0.9);
+        sculpture.scale.setScalar(0.86);
       } else {
-        sculpture.position.set(0.0, -1.22, -1.25);
-        sculpture.scale.setScalar(0.76);
+        sculpture.position.set(0.0, -1.25, -1.3);
+        sculpture.scale.setScalar(0.68);
       }
+      renderer.render(scene, camera);
     };
 
     placeSculpture();
@@ -772,34 +1273,37 @@ async function initAcousticScene() {
     let curTilt = sceneState.targetTilt;
     let smoothPX = 0;
     let smoothPY = 0;
+    let elapsedSec = 1.8;
+    let lastMs = performance.now();
 
-    const renderFrame = (timeMs) => {
-      const t = timeMs * 0.001;
-      curEnergy += (sceneState.targetEnergy - curEnergy) * 0.045;
-      curTilt += (sceneState.targetTilt - curTilt) * 0.045;
-      smoothPX += (sceneState.pointerX - smoothPX) * 0.05;
-      smoothPY += (sceneState.pointerY - smoothPY) * 0.05;
+    const renderFrame = (dtSec) => {
+      if (!sceneState.paused) {
+        elapsedSec += Math.min(dtSec, 0.08);
+      }
+      const t = elapsedSec;
+      curEnergy += (sceneState.targetEnergy - curEnergy) * 0.05;
+      curTilt += (sceneState.targetTilt - curTilt) * 0.05;
+      smoothPX += (sceneState.pointerX - smoothPX) * 0.06;
+      smoothPY += (sceneState.pointerY - smoothPY) * 0.06;
 
-      outerRing.rotation.z = t * 0.08 + curTilt * 0.4;
-      outerRing.rotation.y = -0.35 + smoothPX * 0.16;
-      outerRing.rotation.x = 0.42 + smoothPY * 0.1;
+      outerGroup.rotation.z = t * 0.06 + curTilt * 0.35;
+      outerGroup.rotation.y = -0.32 + smoothPX * 0.14;
+      outerGroup.rotation.x = 0.38 + smoothPY * 0.09;
 
-      glassRing.rotation.z = -t * 0.12 - curTilt * 0.6;
-      glassRing.rotation.x = -0.28 + Math.sin(t * 0.35) * 0.05 + smoothPY * 0.14;
-      glassRing.rotation.y = 0.48 + smoothPX * 0.18;
+      glassRing.rotation.z = -t * 0.095 - curTilt * 0.5;
+      glassRing.rotation.x = -0.24 + Math.sin(t * 0.32) * 0.04 + smoothPY * 0.12;
+      glassRing.rotation.y = 0.42 + smoothPX * 0.16;
 
-      rimHairline.rotation.z = t * 0.05;
-      barGroup.rotation.z = t * 0.05;
-      barGroup.rotation.y = -0.15 + smoothPX * 0.12;
-      rimHairline.rotation.y = barGroup.rotation.y;
+      accentArcGroup.rotation.z = t * 0.042;
+      accentArcGroup.rotation.y = -0.14 + smoothPX * 0.12;
 
       for (let i = 0; i < barCount; i++) {
         const angle = (i / barCount) * Math.PI * 2;
-        const waveA = Math.sin(angle * 3.0 + t * 1.45);
-        const waveB = Math.sin(angle * 7.0 - t * 2.1);
-        const waveC = Math.cos(angle * 2.0 + t * 0.6);
-        const mag = Math.max(0.12, (0.32 + 0.24 * waveA + 0.14 * waveB + 0.1 * waveC) * curEnergy);
-        const r = barRadius + mag * 0.22;
+        const waveA = Math.sin(angle * 3.0 + t * 1.3);
+        const waveB = Math.sin(angle * 7.0 - t * 1.9);
+        const waveC = Math.cos(angle * 2.0 + t * 0.55);
+        const mag = Math.max(0.1, (0.28 + 0.2 * waveA + 0.12 * waveB + 0.08 * waveC) * curEnergy);
+        const r = barRadius + mag * 0.18;
 
         dummy.position.set(Math.cos(angle) * r, Math.sin(angle) * r, 0);
         dummy.rotation.set(0, 0, angle - Math.PI / 2);
@@ -812,14 +1316,13 @@ async function initAcousticScene() {
       renderer.render(scene, camera);
     };
 
-    if (REDUCED_MOTION) {
-      renderFrame(1200);
-      return;
-    }
+    renderFrame(0);
 
-    const animate = (timeMs) => {
+    const animate = (nowMs) => {
+      const dtSec = (nowMs - lastMs) * 0.001;
+      lastMs = nowMs;
       if (heroVisible && !document.hidden) {
-        renderFrame(timeMs);
+        renderFrame(dtSec);
       }
       window.requestAnimationFrame(animate);
     };
@@ -829,9 +1332,11 @@ async function initAcousticScene() {
   }
 }
 
-/* ── Boot ──────────────────────────────────────────────────────────────── */
+/* Boot */
 initMobileNav();
-initPhoneShowcase();
+initAccentSwatches();
+initPlatformSwitching();
+initHardwareShowcase();
 initLightbox();
 initReleaseHub();
 initAcousticScene();

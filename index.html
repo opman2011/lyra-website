@@ -1,34 +1,52 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-accent="cobalt">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Lyra — Private Music Client for Android</title>
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.github.com; base-uri 'self'; form-action 'none'"
+  />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>Lyra v2.5.0 — Music Player for Windows PC &amp; Android</title>
   <meta
     name="description"
-    content="Lyra is a matte-dark Android music client with 4-engine smart relay routing, private offline caching, dual-player crossfade, synced lyrics, and direct split-APK updates."
+    content="Lyra v2.5.0 for Windows PC and Android. Dark Smart Glass interface, fast-start playback, offline downloads, playlist import, synced lyrics, crossfade, equalizer, and direct installers."
   />
   <meta name="theme-color" content="#191414" />
-  <meta property="og:title" content="Lyra — Private Music Client for Android" />
+  <meta property="og:title" content="Lyra v2.5.0 — Music Player for Windows PC &amp; Android" />
   <meta
     property="og:description"
-    content="4-engine smart relay, private offline vault, dual-player crossfade & EQ, synced lyrics, and direct split-APK releases for Android."
+    content="Synced playlists across Windows PC and Android with 500ms fast-start audio, offline downloads, playlist import, dual-player crossfade, equalizer, and synced lyrics."
   />
-  <meta property="og:image" content="./lyra_logo.png" />
+  <meta property="og:image" content="https://lyra-apk.vercel.app/lyra_logo.png" />
+  <meta property="og:url" content="https://lyra-apk.vercel.app/" />
   <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Lyra v2.5.0 — Windows PC &amp; Android" />
+  <meta
+    name="twitter:description"
+    content="Dark Smart Glass music player for Windows 10/11 and Android 8.0+. Fast-start audio, offline downloads, synced lyrics, and direct releases."
+  />
+  <meta name="twitter:image" content="https://lyra-apk.vercel.app/lyra_logo.png" />
 
+  <link rel="canonical" href="https://lyra-apk.vercel.app/" />
   <link rel="icon" type="image/png" href="./lyra_logo.png" />
   <link rel="apple-touch-icon" href="./lyra_logo.png" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="preconnect" href="https://api.github.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
+  <a href="#main-content" class="skip-link mono">Skip to content</a>
+
   <!-- Subtle tactile film-grain layer -->
   <div class="film-grain" aria-hidden="true"></div>
 
@@ -42,6 +60,7 @@
           class="brand-logo"
           width="32"
           height="32"
+          decoding="async"
         />
         <span class="brand-wordmark">Lyra</span>
       </a>
@@ -54,9 +73,9 @@
       </nav>
 
       <div class="nav-actions">
-        <a href="#download" class="btn btn-cobalt nav-cta" id="navDownloadCta">
+        <a href="#download" class="btn btn-accent nav-cta" id="navDownloadCta">
           <span>Download</span>
-          <span class="mono nav-cta-ver" data-release-version>v2.4.0</span>
+          <span class="mono nav-cta-ver" data-release-version>v2.5.0</span>
         </a>
         <button
           type="button"
@@ -73,7 +92,7 @@
     </div>
 
     <div class="mobile-nav" id="mobileNav" hidden>
-      <div class="container mobile-nav-inner">
+      <nav class="container mobile-nav-inner" aria-label="Mobile navigation">
         <a href="#screens" class="mobile-nav-link">Interface</a>
         <a href="#specs" class="mobile-nav-link">Specifications</a>
         <a href="#download" class="mobile-nav-link">Release Downloads</a>
@@ -84,190 +103,365 @@
           rel="noopener noreferrer"
           class="mobile-nav-link mono"
         >
-          GitHub Repository
+          GitHub Releases
         </a>
-      </div>
+      </nav>
     </div>
   </header>
 
-  <main>
-    <!-- Asymmetric Hero + 3D Acoustic Scene + 3D Phone Showcase -->
+  <main id="main-content">
+    <!-- Editorial Hero + Spinning 3D Precision Disc + Paired 3D Laptop & Phone -->
     <section class="hero" id="overview" aria-labelledby="heroHeading">
       <div class="hero-canvas-wrap" aria-hidden="true">
         <canvas id="acousticCanvas" class="acoustic-canvas"></canvas>
-        <div class="hero-canvas-fallback"></div>
+        <div class="hero-canvas-fallback">
+          <div class="fallback-ring fallback-ring-outer"></div>
+          <div class="fallback-ring fallback-ring-mid"></div>
+          <div class="fallback-ring fallback-ring-inner"></div>
+        </div>
         <div class="hero-vignette"></div>
       </div>
 
       <div class="container hero-grid">
         <div class="hero-copy">
           <div class="hero-meta-row">
-            <span class="mono meta-tag">ANDROID CLIENT</span>
-            <span class="meta-divider" aria-hidden="true">/</span>
-            <span class="mono meta-version" data-release-version>v2.4.0</span>
+            <span class="mono meta-eyebrow" id="heroEyebrow">
+              LYRA FOR WINDOWS &amp; ANDROID // V2.5.0
+            </span>
           </div>
 
           <h1 class="hero-title" id="heroHeading">
-            Built for quiet playback and local control.
+            Built for quiet playback on desk and pocket.
           </h1>
 
           <p class="hero-lead">
-            Lyra routes audio across four playback engines, caches tracks in a
-            private offline vault, blends transitions with dual-player crossfade
-            and EQ, and ships direct signed split-APKs with no account required.
+            The same dark Smart Glass player on Windows 10/11 and Android 8.0+.
+            Fast-start streaming for weak 4G, offline downloads, playlist import,
+            equal-power crossfade, equalizer, and synced lyrics with direct releases.
           </p>
 
-          <div class="hero-cta-group">
-            <a
-              href="https://github.com/opman2011/lyra/releases/download/v2.4.0/app-arm64-v8a-release.apk"
-              class="btn btn-cobalt btn-lg"
-              id="heroDownloadBtn"
-              data-primary-download
+          <!-- OS-Aware Hero CTA + Quick Platform Switcher -->
+          <div class="hero-cta-stack">
+            <div class="hero-cta-group">
+              <a
+                href="https://github.com/opman2011/lyra/releases/download/v2.5.0/Lyra-v2.5.0-Windows-Setup.exe"
+                class="btn btn-accent btn-lg"
+                id="heroPrimaryCta"
+              >
+                <svg
+                  class="btn-icon"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M8 2.25v7.5m0 0l-3-3m3 3l3-3M2.75 12.25h10.5"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="square"
+                  />
+                </svg>
+                <span id="heroPrimaryLabel">Download for Windows</span>
+                <span class="mono btn-sub" id="heroPrimarySize">18.9 MB</span>
+              </a>
+
+              <a href="#specs" class="btn btn-ghost btn-lg">
+                <span>Read Specs</span>
+              </a>
+            </div>
+
+            <div class="os-quick-row" role="group" aria-label="Choose download platform">
+              <button
+                type="button"
+                class="os-pill mono is-active"
+                data-platform-switch="windows"
+                aria-pressed="true"
+              >
+                Windows PC
+              </button>
+              <button
+                type="button"
+                class="os-pill mono"
+                data-platform-switch="android"
+                aria-pressed="false"
+              >
+                Android APK
+              </button>
+              <span class="mono os-detected-note" id="osDetectedNote"></span>
+            </div>
+          </div>
+
+          <!-- Subtle Theme Accent Swatch Control -->
+          <div class="accent-bar" role="group" aria-label="Preview Lyra theme accents">
+            <span class="mono accent-bar-label">THEME ACCENT</span>
+            <div class="accent-swatches">
+              <button
+                type="button"
+                class="accent-swatch is-active"
+                data-accent-choice="cobalt"
+                aria-pressed="true"
+                aria-label="Electric Cobalt theme accent"
+                title="Cobalt"
+              >
+                <span class="swatch-dot swatch-cobalt"></span>
+                <span class="mono swatch-name">Cobalt</span>
+              </button>
+              <button
+                type="button"
+                class="accent-swatch"
+                data-accent-choice="emerald"
+                aria-pressed="false"
+                aria-label="Emerald Studio theme accent"
+                title="Emerald"
+              >
+                <span class="swatch-dot swatch-emerald"></span>
+                <span class="mono swatch-name">Emerald</span>
+              </button>
+              <button
+                type="button"
+                class="accent-swatch"
+                data-accent-choice="crimson"
+                aria-pressed="false"
+                aria-label="Crimson Night theme accent"
+                title="Crimson"
+              >
+                <span class="swatch-dot swatch-crimson"></span>
+                <span class="mono swatch-name">Crimson</span>
+              </button>
+              <button
+                type="button"
+                class="accent-swatch"
+                data-accent-choice="violet"
+                aria-pressed="false"
+                aria-label="Neon Violet theme accent"
+                title="Violet"
+              >
+                <span class="swatch-dot swatch-violet"></span>
+                <span class="mono swatch-name">Violet</span>
+              </button>
+            </div>
+          </div>
+
+          <dl class="hero-readout" aria-label="Build summary">
+            <div class="readout-item">
+              <dt class="mono">PLATFORMS</dt>
+              <dd class="mono">Win 10/11 · Android 8+</dd>
+            </div>
+            <div class="readout-item">
+              <dt class="mono">RELEASED</dt>
+              <dd class="mono" data-release-date>Dec 27, 2026</dd>
+            </div>
+            <div class="readout-item">
+              <dt class="mono">DISTRIBUTION</dt>
+              <dd class="mono">Setup · ZIP · APK</dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- Paired 3D Laptop + Foreground 3D Phone Hardware Showcase -->
+        <div class="hero-showcase">
+          <div class="device-mode-row">
+            <div class="device-toggle" role="group" aria-label="Hardware preview filter">
+              <button
+                type="button"
+                class="device-toggle-btn mono is-active"
+                data-device-mode="all"
+                aria-pressed="true"
+              >
+                All
+              </button>
+              <button
+                type="button"
+                class="device-toggle-btn mono"
+                data-device-mode="windows"
+                aria-pressed="false"
+              >
+                Windows PC
+              </button>
+              <button
+                type="button"
+                class="device-toggle-btn mono"
+                data-device-mode="android"
+                aria-pressed="false"
+              >
+                Android
+              </button>
+            </div>
+
+            <button
+              type="button"
+              class="motion-toggle mono"
+              id="motionToggleBtn"
+              aria-label="Pause spinning background disc"
             >
               <svg
-                class="btn-icon"
-                width="16"
-                height="16"
-                viewBox="0 0 16 16"
+                class="motion-icon"
+                width="12"
+                height="12"
+                viewBox="0 0 12 12"
                 fill="none"
                 aria-hidden="true"
               >
                 <path
-                  d="M8 2.25v7.5m0 0l-3-3m3 3l3-3M2.75 12.25h10.5"
+                  d="M3.25 2.25v7.5M8.75 2.25v7.5"
                   stroke="currentColor"
                   stroke-width="1.6"
                   stroke-linecap="square"
                 />
               </svg>
-              <span>Download APK</span>
-              <span class="mono btn-sub" data-primary-size>23.6 MB</span>
-            </a>
-
-            <a href="#specs" class="btn btn-ghost btn-lg">
-              <span>Read Specs</span>
-            </a>
+              <span id="motionToggleLabel">Pause</span>
+            </button>
           </div>
 
-          <dl class="hero-readout" aria-label="Build summary">
-            <div class="readout-item">
-              <dt class="mono">ARCHITECTURE</dt>
-              <dd class="mono" data-primary-abi>arm64-v8a</dd>
-            </div>
-            <div class="readout-item">
-              <dt class="mono">RELEASE</dt>
-              <dd class="mono" data-release-date>Dec 25, 2026</dd>
-            </div>
-            <div class="readout-item">
-              <dt class="mono">DISTRIBUTION</dt>
-              <dd class="mono">Direct APK</dd>
-            </div>
-          </dl>
-        </div>
-
-        <!-- 3D Damped-Tilt Android Showcase -->
-        <div class="hero-showcase">
-          <div class="phone-stage" id="phoneStage">
-            <div class="phone-tilt" id="phoneTilt">
-              <div class="phone-chassis" role="region" aria-label="Lyra app screen showcase">
-                <span class="phone-btn phone-btn-vol-up" aria-hidden="true"></span>
-                <span class="phone-btn phone-btn-vol-down" aria-hidden="true"></span>
-                <span class="phone-btn phone-btn-power" aria-hidden="true"></span>
-
-                <div class="phone-bezel">
-                  <div class="phone-speaker" aria-hidden="true"></div>
-                  <div class="phone-camera" aria-hidden="true"></div>
-
-                  <div
-                    class="phone-screen"
-                    id="phoneScreen"
-                    tabindex="0"
-                    aria-roledescription="carousel"
-                    aria-label="App screenshots. Swipe left or right, or use arrow keys."
-                  >
-                    <div class="screen-track" id="screenTrack">
-                      <figure class="screen-slide is-active" data-slide-index="0">
-                        <img
-                          src="./screenshots/now-playing.jpg"
-                          alt="Lyra Now Playing screen showing Lutt Le Gaya artwork, progress scrubber, download, share, favorite, lyrics, queue, and EQ controls"
-                          width="461"
-                          height="1024"
-                          decoding="async"
-                          fetchpriority="high"
-                          draggable="false"
-                        />
-                      </figure>
-                      <figure class="screen-slide" data-slide-index="1">
-                        <img
-                          src="./screenshots/home.jpg"
-                          alt="Lyra Home tab displaying Fresh Discoveries, listening recommendations, Featured Playlists, and bottom navigation"
-                          width="461"
-                          height="1024"
-                          decoding="async"
-                          draggable="false"
-                        />
-                      </figure>
-                      <figure class="screen-slide" data-slide-index="2">
-                        <img
-                          src="./screenshots/lyrics.jpg"
-                          alt="Lyra Synced Lyrics screen displaying time-aligned lyrics for Mann Mera by Gajendra Verma with the active line highlighted"
-                          width="461"
-                          height="1024"
-                          decoding="async"
-                          draggable="false"
-                        />
-                      </figure>
-                      <figure class="screen-slide" data-slide-index="3">
-                        <img
-                          src="./screenshots/library.jpg"
-                          alt="Lyra Library Offline Vault tab with Play All button and five downloaded offline tracks"
-                          width="461"
-                          height="1024"
-                          decoding="async"
-                          draggable="false"
-                        />
-                      </figure>
-                    </div>
-
-                    <div class="screen-glare" aria-hidden="true"></div>
-
+          <div class="hardware-stage" id="hardwareStage" data-device-mode="all">
+            <div class="hardware-parallax" id="hardwareParallax">
+              <!-- Matte-Obsidian 3D Laptop Frame -->
+              <div class="laptop-wrap" id="laptopWrap">
+                <div class="laptop-lid">
+                  <div class="laptop-bezel">
+                    <span class="laptop-camera" aria-hidden="true"></span>
                     <button
                       type="button"
-                      class="screen-expand-btn"
-                      id="screenExpandBtn"
-                      aria-label="Open current screenshot in fullscreen lightbox"
+                      class="laptop-screen-btn"
+                      id="laptopScreenBtn"
+                      aria-label="Open Windows PC screenshot in fullscreen viewer"
                     >
-                      <svg
-                        width="14"
-                        height="14"
-                        viewBox="0 0 16 16"
-                        fill="none"
-                        aria-hidden="true"
-                      >
-                        <path
-                          d="M6 2.5H2.5V6M10 2.5h3.5V6M13.5 10v3.5H10M2.5 10v3.5H6"
-                          stroke="currentColor"
-                          stroke-width="1.5"
-                          stroke-linecap="square"
-                        />
-                      </svg>
+                      <img
+                        src="./screenshots/desktop-player.webp"
+                        alt="Lyra v2.5.0 Windows Desktop Now Playing screen showing full-bleed square cover art, Smart Glass synced lyrics, and bottom playback bar"
+                        width="2880"
+                        height="1800"
+                        class="laptop-screen-img"
+                        id="laptopScreenImg"
+                        decoding="async"
+                        fetchpriority="high"
+                        draggable="false"
+                      />
+                      <span class="hardware-glare" aria-hidden="true"></span>
                     </button>
                   </div>
-
-                  <div class="phone-chin-bar" aria-hidden="true"></div>
                 </div>
+                <div class="laptop-base" aria-hidden="true">
+                  <div class="laptop-hinge"></div>
+                  <div class="laptop-lip">
+                    <span class="laptop-notch"></span>
+                  </div>
+                </div>
+                <div class="laptop-shadow" aria-hidden="true"></div>
+              </div>
+
+              <!-- Foreground 3D Smartphone Frame -->
+              <div class="phone-wrap" id="phoneWrap">
+                <div class="phone-chassis" role="region" aria-label="Lyra Android screen showcase">
+                  <span class="phone-btn phone-btn-vol-up" aria-hidden="true"></span>
+                  <span class="phone-btn phone-btn-vol-down" aria-hidden="true"></span>
+                  <span class="phone-btn phone-btn-power" aria-hidden="true"></span>
+
+                  <div class="phone-bezel">
+                    <div class="phone-speaker" aria-hidden="true"></div>
+                    <div class="phone-camera" aria-hidden="true"></div>
+
+                    <div
+                      class="phone-screen"
+                      id="phoneScreen"
+                      tabindex="0"
+                      aria-roledescription="carousel"
+                      aria-label="Android screenshots. Swipe left or right, use arrow keys, or press Enter to inspect fullscreen."
+                    >
+                      <div class="screen-track" id="screenTrack">
+                        <figure class="screen-slide is-active" data-slide-index="0">
+                          <img
+                            src="./screenshots/now-playing.jpg"
+                            alt="Lyra Android Now Playing screen with cover art, scrubber, download, share, lyrics, queue, and EQ controls"
+                            width="461"
+                            height="1024"
+                            decoding="async"
+                            draggable="false"
+                          />
+                        </figure>
+                        <figure class="screen-slide" data-slide-index="1">
+                          <img
+                            src="./screenshots/home.jpg"
+                            alt="Lyra Android Home screen displaying Fresh Discoveries, listening picks, and Featured Playlists"
+                            width="461"
+                            height="1024"
+                            loading="lazy"
+                            fetchpriority="low"
+                            decoding="async"
+                            draggable="false"
+                          />
+                        </figure>
+                        <figure class="screen-slide" data-slide-index="2">
+                          <img
+                            src="./screenshots/lyrics.jpg"
+                            alt="Lyra Android Synced Lyrics screen displaying time-aligned scrolling lyrics with active line highlight"
+                            width="461"
+                            height="1024"
+                            loading="lazy"
+                            fetchpriority="low"
+                            decoding="async"
+                            draggable="false"
+                          />
+                        </figure>
+                        <figure class="screen-slide" data-slide-index="3">
+                          <img
+                            src="./screenshots/library.jpg"
+                            alt="Lyra Android Library Offline Vault tab with Play All button and downloaded tracks"
+                            width="461"
+                            height="1024"
+                            loading="lazy"
+                            fetchpriority="low"
+                            decoding="async"
+                            draggable="false"
+                          />
+                        </figure>
+                      </div>
+
+                      <div class="hardware-glare" aria-hidden="true"></div>
+
+                      <button
+                        type="button"
+                        class="screen-expand-btn"
+                        id="screenExpandBtn"
+                        aria-label="Open Android screenshot in fullscreen viewer"
+                      >
+                        <svg
+                          width="13"
+                          height="13"
+                          viewBox="0 0 16 16"
+                          fill="none"
+                          aria-hidden="true"
+                        >
+                          <path
+                            d="M6 2.5H2.5V6M10 2.5h3.5V6M13.5 10v3.5H10M2.5 10v3.5H6"
+                            stroke="currentColor"
+                            stroke-width="1.5"
+                            stroke-linecap="square"
+                          />
+                        </svg>
+                      </button>
+                    </div>
+
+                    <div class="phone-chin-bar" aria-hidden="true"></div>
+                  </div>
+                </div>
+                <div class="phone-shadow" aria-hidden="true"></div>
               </div>
             </div>
           </div>
 
+          <!-- 01 / 04 Synchronized Screen Switcher -->
           <div class="showcase-controls">
-            <div class="screen-tabs" role="tablist" aria-label="Choose app screenshot">
+            <div class="screen-tabs" role="tablist" aria-label="Choose app screen">
               <button
                 type="button"
                 role="tab"
                 class="screen-tab is-active"
                 aria-selected="true"
                 data-tab-index="0"
-                id="tab-now-playing"
+                id="tab-player"
               >
                 <span class="mono tab-idx">01</span>
                 <span>Player</span>
@@ -300,354 +494,629 @@
                 class="screen-tab"
                 aria-selected="false"
                 data-tab-index="3"
-                id="tab-library"
+                id="tab-vault"
               >
                 <span class="mono tab-idx">04</span>
                 <span>Vault</span>
               </button>
             </div>
             <p class="mono showcase-hint" id="showcaseCaption">
-              01 / 04 — Now Playing
+              01 / 04 &middot; Now Playing
             </p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- All 4 Screenshots Strip -->
+    <!-- Dual-Platform Real Screenshot Gallery -->
     <section class="section screens-section" id="screens" aria-labelledby="screensHeading">
       <div class="container">
         <div class="section-head">
           <div>
             <p class="mono section-kicker">INTERFACE</p>
-            <h2 class="section-title" id="screensHeading">Captured directly on Android</h2>
+            <h2 class="section-title" id="screensHeading">Captured on Windows and Android</h2>
           </div>
           <p class="section-aside">
-            Select any frame to inspect it full-size or cycle through screens in the player above.
+            Real renders from Lyra v2.5.0 with full-bleed square cover art. Select any frame to inspect it at full size.
           </p>
         </div>
 
-        <div class="gallery-grid">
-          <button
-            type="button"
-            class="gallery-card"
-            data-lightbox-open="0"
-            aria-label="Inspect Now Playing screenshot"
-          >
-            <div class="gallery-frame">
-              <img
-                src="./screenshots/now-playing.jpg"
-                alt="Lyra Now Playing screen"
-                width="461"
-                height="1024"
-                loading="lazy"
-                decoding="async"
-              />
-            </div>
-            <div class="gallery-meta">
-              <span class="mono gallery-index">01</span>
-              <span class="gallery-label">Now Playing</span>
-            </div>
-          </button>
+        <div class="gallery-group">
+          <div class="gallery-group-head">
+            <h3 class="mono gallery-group-title">WINDOWS PC // 16:10 DESKTOP SHELL</h3>
+            <span class="mono gallery-group-meta">2880 &times; 1800</span>
+          </div>
 
-          <button
-            type="button"
-            class="gallery-card"
-            data-lightbox-open="1"
-            aria-label="Inspect Home tab screenshot"
-          >
-            <div class="gallery-frame">
-              <img
-                src="./screenshots/home.jpg"
-                alt="Lyra Home tab screen"
-                width="461"
-                height="1024"
-                loading="lazy"
-                decoding="async"
-              />
-            </div>
-            <div class="gallery-meta">
-              <span class="mono gallery-index">02</span>
-              <span class="gallery-label">Home</span>
-            </div>
-          </button>
+          <div class="gallery-grid-desktop">
+            <button
+              type="button"
+              class="gallery-card"
+              data-lightbox-platform="desktop"
+              data-lightbox-index="0"
+              aria-label="Inspect Windows Desktop Now Playing screenshot"
+            >
+              <div class="gallery-frame gallery-frame-desktop">
+                <img
+                  src="./screenshots/desktop-player.webp"
+                  alt="Lyra Windows Desktop Now Playing view with large cover art and synced lyrics panel"
+                  width="2880"
+                  height="1800"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <div class="gallery-meta">
+                <span class="mono gallery-index">01</span>
+                <span class="gallery-label">Now Playing Overlay</span>
+              </div>
+            </button>
 
-          <button
-            type="button"
-            class="gallery-card"
-            data-lightbox-open="2"
-            aria-label="Inspect Synced Lyrics screenshot"
-          >
-            <div class="gallery-frame">
-              <img
-                src="./screenshots/lyrics.jpg"
-                alt="Lyra Synced Lyrics screen"
-                width="461"
-                height="1024"
-                loading="lazy"
-                decoding="async"
-              />
-            </div>
-            <div class="gallery-meta">
-              <span class="mono gallery-index">03</span>
-              <span class="gallery-label">Synced Lyrics</span>
-            </div>
-          </button>
+            <button
+              type="button"
+              class="gallery-card"
+              data-lightbox-platform="desktop"
+              data-lightbox-index="1"
+              aria-label="Inspect Windows Desktop Home screenshot"
+            >
+              <div class="gallery-frame gallery-frame-desktop">
+                <img
+                  src="./screenshots/desktop-home.webp"
+                  alt="Lyra Windows Desktop Home shell with sidebar navigation, Quick Picks, Daily Mixes, and playback bar"
+                  width="2880"
+                  height="1800"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <div class="gallery-meta">
+                <span class="mono gallery-index">02</span>
+                <span class="gallery-label">Home &amp; Sidebar</span>
+              </div>
+            </button>
 
-          <button
-            type="button"
-            class="gallery-card"
-            data-lightbox-open="3"
-            aria-label="Inspect Library Offline Vault screenshot"
-          >
-            <div class="gallery-frame">
-              <img
-                src="./screenshots/library.jpg"
-                alt="Lyra Library Offline Vault screen"
-                width="461"
-                height="1024"
-                loading="lazy"
-                decoding="async"
-              />
-            </div>
-            <div class="gallery-meta">
-              <span class="mono gallery-index">04</span>
-              <span class="gallery-label">Offline Vault</span>
-            </div>
-          </button>
+            <button
+              type="button"
+              class="gallery-card"
+              data-lightbox-platform="desktop"
+              data-lightbox-index="2"
+              aria-label="Inspect Windows Desktop Lyrics panel screenshot"
+            >
+              <div class="gallery-frame gallery-frame-desktop">
+                <img
+                  src="./screenshots/desktop-lyrics.webp"
+                  alt="Lyra Windows Desktop Home screen with slide-over synced lyrics panel open"
+                  width="2880"
+                  height="1800"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <div class="gallery-meta">
+                <span class="mono gallery-index">03</span>
+                <span class="gallery-label">Side Lyrics Panel</span>
+              </div>
+            </button>
+
+            <button
+              type="button"
+              class="gallery-card"
+              data-lightbox-platform="desktop"
+              data-lightbox-index="3"
+              aria-label="Inspect Windows Desktop Offline Vault and Queue screenshot"
+            >
+              <div class="gallery-frame gallery-frame-desktop">
+                <img
+                  src="./screenshots/desktop-vault.webp"
+                  alt="Lyra Windows Desktop Library Offline Vault tab alongside the 3-tier Queue panel"
+                  width="2880"
+                  height="1800"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <div class="gallery-meta">
+                <span class="mono gallery-index">04</span>
+                <span class="gallery-label">Offline Vault &amp; Queue</span>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <div class="gallery-group gallery-group-mobile">
+          <div class="gallery-group-head">
+            <h3 class="mono gallery-group-title">ANDROID // MOBILE CLIENT</h3>
+            <span class="mono gallery-group-meta">PORTRAIT</span>
+          </div>
+
+          <div class="gallery-grid-mobile">
+            <button
+              type="button"
+              class="gallery-card"
+              data-lightbox-platform="mobile"
+              data-lightbox-index="0"
+              aria-label="Inspect Android Now Playing screenshot"
+            >
+              <div class="gallery-frame gallery-frame-mobile">
+                <img
+                  src="./screenshots/now-playing.jpg"
+                  alt="Lyra Android Now Playing screen"
+                  width="461"
+                  height="1024"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <div class="gallery-meta">
+                <span class="mono gallery-index">01</span>
+                <span class="gallery-label">Now Playing</span>
+              </div>
+            </button>
+
+            <button
+              type="button"
+              class="gallery-card"
+              data-lightbox-platform="mobile"
+              data-lightbox-index="1"
+              aria-label="Inspect Android Home screenshot"
+            >
+              <div class="gallery-frame gallery-frame-mobile">
+                <img
+                  src="./screenshots/home.jpg"
+                  alt="Lyra Android Home screen"
+                  width="461"
+                  height="1024"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <div class="gallery-meta">
+                <span class="mono gallery-index">02</span>
+                <span class="gallery-label">Home</span>
+              </div>
+            </button>
+
+            <button
+              type="button"
+              class="gallery-card"
+              data-lightbox-platform="mobile"
+              data-lightbox-index="2"
+              aria-label="Inspect Android Synced Lyrics screenshot"
+            >
+              <div class="gallery-frame gallery-frame-mobile">
+                <img
+                  src="./screenshots/lyrics.jpg"
+                  alt="Lyra Android Synced Lyrics screen"
+                  width="461"
+                  height="1024"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <div class="gallery-meta">
+                <span class="mono gallery-index">03</span>
+                <span class="gallery-label">Synced Lyrics</span>
+              </div>
+            </button>
+
+            <button
+              type="button"
+              class="gallery-card"
+              data-lightbox-platform="mobile"
+              data-lightbox-index="3"
+              aria-label="Inspect Android Offline Vault screenshot"
+            >
+              <div class="gallery-frame gallery-frame-mobile">
+                <img
+                  src="./screenshots/library.jpg"
+                  alt="Lyra Android Library Offline Vault screen"
+                  width="461"
+                  height="1024"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <div class="gallery-meta">
+                <span class="mono gallery-index">04</span>
+                <span class="gallery-label">Offline Vault</span>
+              </div>
+            </button>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- 01-06 Editorial Spec Grid -->
+    <!-- 01-06 Architectural Spec Grid -->
     <section class="section specs-section" id="specs" aria-labelledby="specsHeading">
       <div class="container">
         <div class="section-head">
           <div>
             <p class="mono section-kicker">SPECIFICATIONS</p>
-            <h2 class="section-title" id="specsHeading">Six subsystems, no clutter</h2>
+            <h2 class="section-title" id="specsHeading">Six subsystems, Windows and Android</h2>
           </div>
           <p class="section-aside">
-            Designed around deterministic playback fallback, local storage hygiene, and predictable Android audio focus.
+            Built around fast startup on weak mobile networks, local offline hygiene, and consistent controls across desk and pocket.
           </p>
         </div>
 
         <ol class="spec-grid">
-          <li class="spec-card">
+          <li class="spec-card spec-card-wide">
             <div class="spec-top">
               <span class="mono spec-index">01</span>
-              <span class="mono spec-tag">ROUTING</span>
+              <span class="mono spec-tag">CROSS-PLATFORM</span>
             </div>
-            <h3 class="spec-title">4-Engine Smart Relay</h3>
+            <h3 class="spec-title">Windows PC &amp; Android Sync</h3>
             <p class="spec-body">
-              Resolves streams across four independent playback engines and fails over automatically when an upstream endpoint stalls or throttles.
+              Same dark Smart Glass design, synced playlists, keyboard shortcuts (<code>Space</code>, <code>Ctrl + &rarr;/&larr;</code>, <code>M</code>), media keys, and smooth rubber-band scrolling.
             </p>
           </li>
 
           <li class="spec-card">
             <div class="spec-top">
               <span class="mono spec-index">02</span>
-              <span class="mono spec-tag">STORAGE</span>
+              <span class="mono spec-tag">STREAMING</span>
             </div>
-            <h3 class="spec-title">Private Offline Vault</h3>
+            <h3 class="spec-title">Fast-Start &amp; Slow-Network Playback</h3>
             <p class="spec-body">
-              Caches downloaded audio and metadata inside app-scoped storage so offline tracks play immediately without polluting shared media folders.
+              500ms fast-start audio engineered to stream reliably on weak 4G without playing wrong tracks, paired with full-bleed HD square album art (zero black bars).
             </p>
           </li>
 
           <li class="spec-card">
             <div class="spec-top">
               <span class="mono spec-index">03</span>
-              <span class="mono spec-tag">QUEUE</span>
+              <span class="mono spec-tag">LIBRARY</span>
             </div>
-            <h3 class="spec-title">3-Tier Queue &amp; Autoplay</h3>
+            <h3 class="spec-title">Offline Downloads &amp; Playlist Import</h3>
             <p class="spec-body">
-              Separates explicit user additions, active album or playlist context, and related autoplay tracks so reordering never clobbers what is next.
+              1-tap song and whole-playlist offline downloads with an individual download manager, plus 1-click import from public Spotify &amp; YouTube playlists (no Spotify login) and auto 2&times;2 or custom covers.
             </p>
           </li>
 
           <li class="spec-card">
             <div class="spec-top">
               <span class="mono spec-index">04</span>
-              <span class="mono spec-tag">AUDIO DSP</span>
+              <span class="mono spec-tag">QUEUE</span>
             </div>
-            <h3 class="spec-title">Dual-Player Crossfade &amp; EQ</h3>
+            <h3 class="spec-title">3-Tier Queue &amp; Smart Autoplay</h3>
             <p class="spec-body">
-              Runs two pre-buffered audio decks for gapless track overlap paired with built-in multi-band equalization directly inside the Now Playing sheet.
+              Rolling 10-track Autoplay with smart duplicate filtering, Play Next, Add to Queue, and reversible Smart Shuffle.
             </p>
           </li>
 
           <li class="spec-card">
             <div class="spec-top">
               <span class="mono spec-index">05</span>
-              <span class="mono spec-tag">LYRICS</span>
+              <span class="mono spec-tag">AUDIO &amp; LYRICS</span>
             </div>
-            <h3 class="spec-title">Synced Lyrics &amp; Local Replay</h3>
+            <h3 class="spec-title">Crossfade, Equalizer &amp; Synced Lyrics</h3>
             <p class="spec-body">
-              Scrolls line-synced lyrics in lockstep with playback position, highlights the active phrase, and refreshes cleanly while replaying cached tracks.
+              Dual-player equal-power crossfade, loudness normalization, 5-band Android equalizer, real-time <code>.lrc</code> lyrics, and private weekly, monthly, and all-time Replay stats.
             </p>
           </li>
 
-          <li class="spec-card">
+          <li class="spec-card spec-card-wide">
             <div class="spec-top">
               <span class="mono spec-index">06</span>
-              <span class="mono spec-tag">UPDATES</span>
+              <span class="mono spec-tag">PRIVACY &amp; UPDATES</span>
             </div>
-            <h3 class="spec-title">In-App Split-APK Updater</h3>
+            <h3 class="spec-title">Private Sharing &amp; In-App Updates</h3>
             <p class="spec-body">
-              Checks GitHub Releases directly for newer builds and pulls only the matching ABI package to keep updates compact on mobile connections.
+              Private-by-default playlists (optional collaborative sharing and WhatsApp song links) and fast automatic in-app updates on both Windows and Android.
             </p>
           </li>
         </ol>
       </div>
     </section>
 
-    <!-- Live Download Hub -->
+    <!-- Smart OS-Aware Live Download Hub -->
     <section class="section download-section" id="download" aria-labelledby="downloadHeading">
       <div class="container">
         <div class="section-head">
           <div>
             <p class="mono section-kicker">RELEASES</p>
-            <h2 class="section-title" id="downloadHeading">Download for Android</h2>
+            <h2 class="section-title" id="downloadHeading">Direct downloads</h2>
           </div>
           <div class="release-status-bar">
             <span class="mono release-source" id="releaseStatus">
               Checking GitHub Releases
             </span>
             <a
-              href="https://github.com/opman2011/lyra/releases/tag/v2.4.0"
+              href="https://github.com/opman2011/lyra/releases/tag/v2.5.0"
               target="_blank"
               rel="noopener noreferrer"
               class="mono release-notes-link"
               id="releaseNotesLink"
             >
-              Release notes
+              Open on GitHub
             </a>
           </div>
         </div>
 
+        <div class="hub-platform-bar" role="tablist" aria-label="Download platform">
+          <button
+            type="button"
+            role="tab"
+            class="hub-tab mono is-active"
+            id="hubTabWindows"
+            aria-selected="true"
+            aria-controls="hubPanelWindows"
+            data-hub-platform="windows"
+          >
+            <span>Windows PC</span>
+            <span class="hub-tab-meta">Win 10/11 64-bit</span>
+          </button>
+          <button
+            type="button"
+            role="tab"
+            class="hub-tab mono"
+            id="hubTabAndroid"
+            aria-selected="false"
+            aria-controls="hubPanelAndroid"
+            data-hub-platform="android"
+          >
+            <span>Android</span>
+            <span class="hub-tab-meta">Android 8.0+</span>
+          </button>
+        </div>
+
         <div class="download-hub">
-          <div class="download-primary-card">
-            <div class="download-primary-info">
-              <div class="download-badges">
-                <span class="mono badge-recommended">RECOMMENDED</span>
-                <span class="mono badge-ver" data-release-version>v2.4.0</span>
-                <span class="mono badge-date" data-release-date>Dec 25, 2026</span>
+          <!-- Windows PC Panel -->
+          <div
+            id="hubPanelWindows"
+            class="hub-panel is-active"
+            role="tabpanel"
+            aria-labelledby="hubTabWindows"
+          >
+            <div class="download-primary-card">
+              <div class="download-primary-info">
+                <div class="download-badges">
+                  <span class="mono badge-recommended">RECOMMENDED INSTALLER</span>
+                  <span class="mono badge-ver" data-release-version>v2.5.0</span>
+                  <span class="mono badge-date" data-release-date>Dec 27, 2026</span>
+                </div>
+
+                <h3 class="download-filename mono" id="winSetupFilename">
+                  Lyra-v2.5.0-Windows-Setup.exe
+                </h3>
+                <p class="download-desc">
+                  Standard installer for Windows 10 and Windows 11 (64-bit). Creates Start Menu shortcut and supports fast automatic in-app updates.
+                </p>
+
+                <div class="checksum-row" id="winSetupChecksumRow">
+                  <span class="mono checksum-label">SHA-256</span>
+                  <code class="mono checksum-value" id="winSetupChecksum">
+                    f7b3d9665d1a...58e14de8d9
+                  </code>
+                  <button
+                    type="button"
+                    class="mono copy-btn"
+                    data-copy-digest="f7b3d9665d1a985d7f74f46356dbad95ab0037267d4b5ca15ff7fe58e14de8d9"
+                    id="winSetupCopyBtn"
+                  >
+                    Copy
+                  </button>
+                </div>
               </div>
 
-              <h3 class="download-filename mono" id="primaryFilename">
-                app-arm64-v8a-release.apk
-              </h3>
-              <p class="download-desc">
-                For modern 64-bit Android phones and tablets (ARM64). Smallest install footprint for current hardware.
-              </p>
-
-              <div class="checksum-row" id="primaryChecksumRow">
-                <span class="mono checksum-label">SHA-256</span>
-                <code class="mono checksum-value" id="primaryChecksum">
-                  1725a8fda30d...30fd2adce
-                </code>
-                <button
-                  type="button"
-                  class="mono copy-btn"
-                  data-copy-digest="1725a8fda30de475dda8ad916d5bc1e32c753c4d4a58f14b1b259bb30fd2adce"
-                  id="primaryCopyBtn"
+              <div class="download-primary-action">
+                <div class="size-block">
+                  <span class="mono size-value" id="winSetupSize">18.9 MB</span>
+                  <span class="mono size-sub">WINDOWS SETUP EXE</span>
+                </div>
+                <a
+                  href="https://github.com/opman2011/lyra/releases/download/v2.5.0/Lyra-v2.5.0-Windows-Setup.exe"
+                  class="btn btn-accent btn-lg download-btn-full"
+                  id="winSetupDownloadBtn"
                 >
-                  Copy
-                </button>
+                  <span>Download Setup .exe</span>
+                </a>
               </div>
             </div>
 
-            <div class="download-primary-action">
-              <div class="size-block">
-                <span class="mono size-value" id="primarySizeDisplay">23.6 MB</span>
-                <span class="mono size-sub">SIGNED APK</span>
+            <div class="secondary-asset-card">
+              <div class="variant-row">
+                <div>
+                  <div class="mono variant-name" id="winPortableFilename">
+                    Lyra-v2.5.0-Windows-Portable.zip
+                  </div>
+                  <p class="variant-note">
+                    No-install portable archive for USB drives or restricted PCs. Extract and launch directly.
+                  </p>
+                  <div class="variant-digest mono" id="winPortableChecksumRow">
+                    <span id="winPortableChecksum">SHA-256 2b88408b5271...adb7b0ae55</span>
+                    <button
+                      type="button"
+                      class="mono copy-btn"
+                      data-copy-digest="2b88408b52713377a72789f0fe1e2307cf2c5651e5635d0bc5ae21adb7b0ae55"
+                      id="winPortableCopyBtn"
+                    >
+                      Copy
+                    </button>
+                  </div>
+                </div>
+                <span class="mono variant-size" id="winPortableSize">23.6 MB</span>
+                <a
+                  href="https://github.com/opman2011/lyra/releases/download/v2.5.0/Lyra-v2.5.0-Windows-Portable.zip"
+                  class="btn btn-ghost variant-dl"
+                  id="winPortableDownloadBtn"
+                >
+                  Download Portable ZIP
+                </a>
               </div>
-              <a
-                href="https://github.com/opman2011/lyra/releases/download/v2.4.0/app-arm64-v8a-release.apk"
-                class="btn btn-cobalt btn-lg download-btn-full"
-                id="hubPrimaryBtn"
-                data-primary-download
-              >
-                <span>Download arm64-v8a</span>
-              </a>
             </div>
           </div>
 
-          <div class="drawer-shell">
-            <button
-              type="button"
-              class="drawer-toggle"
-              id="abiDrawerToggle"
-              aria-expanded="false"
-              aria-controls="abiDrawerPanel"
-            >
-              <span class="mono drawer-toggle-title">
-                Other builds — Universal &amp; 32-bit ARM
-              </span>
-              <span class="mono drawer-toggle-meta">
-                <span id="drawerActionText">Show</span>
-                <svg
-                  class="drawer-chevron"
-                  width="14"
-                  height="14"
-                  viewBox="0 0 16 16"
-                  fill="none"
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M3.5 6l4.5 4.5L12.5 6"
-                    stroke="currentColor"
-                    stroke-width="1.5"
-                    stroke-linecap="square"
-                  />
-                </svg>
-              </span>
-            </button>
+          <!-- Android Panel -->
+          <div
+            id="hubPanelAndroid"
+            class="hub-panel"
+            role="tabpanel"
+            aria-labelledby="hubTabAndroid"
+            hidden
+          >
+            <div class="download-primary-card">
+              <div class="download-primary-info">
+                <div class="download-badges">
+                  <span class="mono badge-recommended">RECOMMENDED APK</span>
+                  <span class="mono badge-ver" data-release-version>v2.5.0</span>
+                  <span class="mono badge-date" data-release-date>Dec 27, 2026</span>
+                </div>
 
-            <div class="drawer-panel" id="abiDrawerPanel" hidden>
-              <div class="variant-list" id="variantList">
-                <!-- Populated by app.js with live API data or v2.4.0 fallback -->
+                <h3 class="download-filename mono" id="androidPrimaryFilename">
+                  app-arm64-v8a-release.apk
+                </h3>
+                <p class="download-desc">
+                  For modern 64-bit Android phones and tablets (ARM64). Smallest install footprint for current hardware.
+                </p>
+
+                <div class="checksum-row" id="androidPrimaryChecksumRow">
+                  <span class="mono checksum-label">SHA-256</span>
+                  <code class="mono checksum-value" id="androidPrimaryChecksum">
+                    e0061cb6d907...8c5b3bd2f4
+                  </code>
+                  <button
+                    type="button"
+                    class="mono copy-btn"
+                    data-copy-digest="e0061cb6d9070abfa38a187326de63e68384a7c00778be07aa09de8c5b3bd2f4"
+                    id="androidPrimaryCopyBtn"
+                  >
+                    Copy
+                  </button>
+                </div>
+              </div>
+
+              <div class="download-primary-action">
+                <div class="size-block">
+                  <span class="mono size-value" id="androidPrimarySize">28.2 MB</span>
+                  <span class="mono size-sub">ANDROID ARM64 APK</span>
+                </div>
+                <a
+                  href="https://github.com/opman2011/lyra/releases/download/v2.5.0/app-arm64-v8a-release.apk"
+                  class="btn btn-accent btn-lg download-btn-full"
+                  id="androidPrimaryDownloadBtn"
+                >
+                  <span>Download arm64-v8a</span>
+                </a>
               </div>
             </div>
+
+            <details class="native-disclosure" id="androidVariantsDetails">
+              <summary class="disclosure-summary mono">
+                <span class="disclosure-label">Other Android builds &mdash; Universal, 32-bit ARM &amp; x86_64</span>
+              </summary>
+              <div class="disclosure-body">
+                <div class="variant-list" id="variantList">
+                  <!-- Populated safely by app.js -->
+                </div>
+              </div>
+            </details>
           </div>
+
+          <!-- Safe Release Notes Drawer -->
+          <details class="native-disclosure" id="releaseNotesDetails">
+            <summary class="disclosure-summary mono">
+              <span class="disclosure-label" id="releaseNotesSummary">Release notes for v2.5.0</span>
+            </summary>
+            <div class="disclosure-body">
+              <div class="release-notes-content" id="releaseNotesContent">
+                <!-- Populated strictly via textContent / DOM nodes in app.js -->
+              </div>
+            </div>
+          </details>
         </div>
       </div>
     </section>
 
-    <!-- 3-Step Install Strip -->
+    <!-- Dual-Platform Install Guide -->
     <section class="section install-section" id="install" aria-labelledby="installHeading">
       <div class="container">
         <div class="section-head install-head">
           <div>
             <p class="mono section-kicker">INSTALLATION</p>
-            <h2 class="section-title" id="installHeading">Three steps to install</h2>
+            <h2 class="section-title" id="installHeading">Three steps on each platform</h2>
+          </div>
+          <div class="install-platform-toggle" role="group" aria-label="Install guide platform">
+            <button
+              type="button"
+              class="install-tab mono is-active"
+              data-install-platform="windows"
+              aria-pressed="true"
+            >
+              Windows PC
+            </button>
+            <button
+              type="button"
+              class="install-tab mono"
+              data-install-platform="android"
+              aria-pressed="false"
+            >
+              Android
+            </button>
           </div>
         </div>
 
-        <ol class="install-strip">
-          <li class="install-step">
-            <span class="mono step-num">01</span>
-            <h3 class="step-title">Download the APK</h3>
-            <p class="step-body">
-              Grab <code>app-arm64-v8a-release.apk</code> above. If you are unsure of your device ABI, open the drawer and choose the universal package.
-            </p>
-          </li>
-          <li class="install-step">
-            <span class="mono step-num">02</span>
-            <h3 class="step-title">Allow unknown sources</h3>
-            <p class="step-body">
-              Open the downloaded file from your browser or Files app. Grant install permission for that source when Android prompts you.
-            </p>
-          </li>
-          <li class="install-step">
-            <span class="mono step-num">03</span>
-            <h3 class="step-title">Install and launch</h3>
-            <p class="step-body">
-              Confirm the installation prompt and open Lyra. Future releases can be checked and pulled through the built-in split-APK updater.
-            </p>
-          </li>
-        </ol>
+        <div id="installWindowsPanel" class="install-panel is-active">
+          <ol class="install-strip">
+            <li class="install-step">
+              <span class="mono step-num">01</span>
+              <h3 class="step-title">Download Setup .exe</h3>
+              <p class="step-body">
+                Grab <code>Lyra-v2.5.0-Windows-Setup.exe</code> above, or pick the portable archive if you prefer running without installation.
+              </p>
+            </li>
+            <li class="install-step">
+              <span class="mono step-num">02</span>
+              <h3 class="step-title">SmartScreen prompt</h3>
+              <p class="step-body">
+                Because direct releases are independent, Windows SmartScreen may appear on first launch. Click <strong>More info</strong>, then <strong>Run anyway</strong>.
+              </p>
+            </li>
+            <li class="install-step">
+              <span class="mono step-num">03</span>
+              <h3 class="step-title">Sign in and listen</h3>
+              <p class="step-body">
+                Launch Lyra from your Start Menu. Your playlists stay synced across devices, and future builds install automatically inside the app.
+              </p>
+            </li>
+          </ol>
+
+          <details class="native-disclosure install-note-disclosure">
+            <summary class="disclosure-summary mono">
+              <span class="disclosure-label">Using the Portable .zip build</span>
+            </summary>
+            <div class="disclosure-body">
+              <p class="disclosure-text">
+                Extract the entire <code>Lyra-v2.5.0-Windows-Portable.zip</code> folder to a writable directory such as your Desktop or Documents before running <code>Lyra.exe</code>. Do not launch the executable from inside the ZIP preview window.
+              </p>
+            </div>
+          </details>
+        </div>
+
+        <div id="installAndroidPanel" class="install-panel" hidden>
+          <ol class="install-strip">
+            <li class="install-step">
+              <span class="mono step-num">01</span>
+              <h3 class="step-title">Download APK</h3>
+              <p class="step-body">
+                Grab <code>app-arm64-v8a-release.apk</code> above. If you are unsure of your device architecture, open Other Android builds and select the universal package.
+              </p>
+            </li>
+            <li class="install-step">
+              <span class="mono step-num">02</span>
+              <h3 class="step-title">Allow Unknown Apps (once)</h3>
+              <p class="step-body">
+                Open the downloaded file from your browser or Files app. Grant install permission for that source once when Android asks.
+              </p>
+            </li>
+            <li class="install-step">
+              <span class="mono step-num">03</span>
+              <h3 class="step-title">Open and listen</h3>
+              <p class="step-body">
+                Confirm the install prompt and launch Lyra. Updating over an older version keeps all your playlists and offline downloads intact.
+              </p>
+            </li>
+          </ol>
+        </div>
       </div>
     </section>
   </main>
@@ -663,10 +1132,11 @@
           width="28"
           height="28"
           loading="lazy"
+          decoding="async"
         />
         <div class="footer-brand-text">
           <span class="brand-wordmark">Lyra</span>
-          <span class="mono footer-sub">Android audio client · Direct APK</span>
+          <span class="mono footer-sub">Windows PC &amp; Android audio client &middot; Direct releases</span>
         </div>
       </div>
 
@@ -688,49 +1158,69 @@
           Releases
         </a>
         <a href="#top" class="footer-link mono">Top</a>
-        <span class="mono footer-version" data-release-version>v2.4.0</span>
+        <span class="mono footer-version" data-release-version>v2.5.0</span>
       </div>
     </div>
   </footer>
 
-  <!-- Fullscreen Lightbox -->
-  <div
-    class="lightbox"
+  <!-- Native Fullscreen Lightbox Dialog -->
+  <dialog
+    class="lightbox-modal"
     id="lightbox"
-    role="dialog"
-    aria-modal="true"
     aria-labelledby="lightboxTitle"
-    hidden
+    closedby="any"
   >
-    <div class="lightbox-backdrop" data-lightbox-close></div>
-    <div class="lightbox-dialog">
+    <div class="lightbox-surface">
       <div class="lightbox-header">
         <div class="lightbox-meta">
+          <span class="mono lightbox-platform" id="lightboxPlatform">WINDOWS PC</span>
           <span class="mono lightbox-counter" id="lightboxCounter">01 / 04</span>
-          <span class="lightbox-title" id="lightboxTitle">Now Playing</span>
+          <h2 class="lightbox-title" id="lightboxTitle">Now Playing Overlay</h2>
         </div>
-        <button
-          type="button"
-          class="lightbox-close"
-          id="lightboxCloseBtn"
-          aria-label="Close fullscreen preview"
-          data-lightbox-close
-        >
-          <svg
-            width="18"
-            height="18"
-            viewBox="0 0 18 18"
-            fill="none"
-            aria-hidden="true"
-          >
-            <path
-              d="M4 4l10 10M14 4L4 14"
-              stroke="currentColor"
-              stroke-width="1.6"
-              stroke-linecap="square"
-            />
-          </svg>
-        </button>
+
+        <div class="lightbox-header-actions">
+          <div class="lightbox-switcher" role="group" aria-label="Switch screenshot platform">
+            <button
+              type="button"
+              class="lightbox-plat-btn mono is-active"
+              data-lightbox-plat="desktop"
+              aria-pressed="true"
+            >
+              Windows
+            </button>
+            <button
+              type="button"
+              class="lightbox-plat-btn mono"
+              data-lightbox-plat="mobile"
+              aria-pressed="false"
+            >
+              Android
+            </button>
+          </div>
+          <form method="dialog">
+            <button
+              type="submit"
+              class="lightbox-close"
+              id="lightboxCloseBtn"
+              aria-label="Close fullscreen preview"
+            >
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 18 18"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M4 4l10 10M14 4L4 14"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="square"
+                />
+              </svg>
+            </button>
+          </form>
+        </div>
       </div>
 
       <div class="lightbox-stage">
@@ -756,14 +1246,14 @@
           </svg>
         </button>
 
-        <div class="lightbox-frame" id="lightboxFrame">
+        <div class="lightbox-frame is-desktop" id="lightboxFrame">
           <img
-            src="./screenshots/now-playing.jpg"
+            src="./screenshots/desktop-player.webp"
             alt=""
             class="lightbox-img"
             id="lightboxImg"
-            width="461"
-            height="1024"
+            width="2880"
+            height="1800"
           />
         </div>
 
@@ -791,10 +1281,10 @@
       </div>
 
       <p class="lightbox-caption" id="lightboxCaption">
-        Artwork sheet with progress scrubber, download, share, favorite, lyrics, queue, and EQ controls.
+        Full Windows Desktop Now Playing overlay with full-bleed square cover art, Smart Glass synced lyrics panel, and full-width playback bar.
       </p>
     </div>
-  </div>
+  </dialog>
 
   <script type="module" src="./app.js"></script>
 </body>
