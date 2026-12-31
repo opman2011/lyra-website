@@ -8,31 +8,35 @@
     content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.github.com; base-uri 'self'; form-action 'none'"
   />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <title>Lyra v2.5.0 — Music Player for Windows PC &amp; Android</title>
+  <title>Lyra — Ad-Free Music for Android &amp; Windows</title>
   <meta
     name="description"
-    content="Lyra v2.5.0 for Windows PC and Android. Dark Smart Glass interface, fast-start playback, offline downloads, playlist import, synced lyrics, crossfade, equalizer, and direct installers."
+    content="Stream ad-free music with synced lyrics, Smart Autoplay, and encrypted offline playback on Android and Windows PC."
   />
   <meta name="theme-color" content="#191414" />
-  <meta property="og:title" content="Lyra v2.5.0 — Music Player for Windows PC &amp; Android" />
+  <meta property="og:title" content="Lyra — Ad-Free Music for Android &amp; Windows" />
   <meta
     property="og:description"
-    content="Synced playlists across Windows PC and Android with 500ms fast-start audio, offline downloads, playlist import, dual-player crossfade, equalizer, and synced lyrics."
+    content="Stream ad-free music with synced lyrics, Smart Autoplay, and encrypted offline playback on Android and Windows PC."
   />
-  <meta property="og:image" content="https://lyra-apk.vercel.app/lyra_logo.png" />
+  <meta property="og:image" content="https://lyra-apk.vercel.app/og-banner.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta property="og:url" content="https://lyra-apk.vercel.app/" />
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Lyra v2.5.0 — Windows PC &amp; Android" />
+  <meta name="twitter:title" content="Lyra — Ad-Free Music for Android &amp; Windows" />
   <meta
     name="twitter:description"
-    content="Dark Smart Glass music player for Windows 10/11 and Android 8.0+. Fast-start audio, offline downloads, synced lyrics, and direct releases."
+    content="Stream ad-free music with synced lyrics, Smart Autoplay, and encrypted offline playback on Android and Windows PC."
   />
-  <meta name="twitter:image" content="https://lyra-apk.vercel.app/lyra_logo.png" />
+  <meta name="twitter:image" content="https://lyra-apk.vercel.app/og-banner.jpg" />
 
   <link rel="canonical" href="https://lyra-apk.vercel.app/" />
   <link rel="icon" type="image/png" href="./lyra_logo.png" />
   <link rel="apple-touch-icon" href="./lyra_logo.png" />
+  <script src="./theme-init.js"></script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -45,6 +49,7 @@
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
+  <div id="themeWaveLayer" class="theme-wave-layer" aria-hidden="true"></div>
   <a href="#main-content" class="skip-link mono">Skip to content</a>
 
   <!-- Subtle tactile film-grain layer -->
@@ -75,7 +80,7 @@
       <div class="nav-actions">
         <a href="#download" class="btn btn-accent nav-cta" id="navDownloadCta">
           <span>Download</span>
-          <span class="mono nav-cta-ver" data-release-version>v2.5.0</span>
+          <span class="mono nav-cta-ver" data-release-version>v2.6.0</span>
         </a>
         <button
           type="button"
@@ -126,7 +131,7 @@
         <div class="hero-copy">
           <div class="hero-meta-row">
             <span class="mono meta-eyebrow" id="heroEyebrow">
-              LYRA FOR WINDOWS &amp; ANDROID // V2.5.0
+              LYRA FOR WINDOWS &amp; ANDROID // V2.6.0
             </span>
           </div>
 
@@ -144,7 +149,7 @@
           <div class="hero-cta-stack">
             <div class="hero-cta-group">
               <a
-                href="https://github.com/opman2011/lyra/releases/download/v2.5.0/Lyra-v2.5.0-Windows-Setup.exe"
+                href="https://github.com/opman2011/lyra/releases/download/v2.6.0/Lyra-v2.6.0-Windows-Setup.exe"
                 class="btn btn-accent btn-lg"
                 id="heroPrimaryCta"
               >
@@ -240,6 +245,72 @@
               >
                 <span class="swatch-dot swatch-violet"></span>
                 <span class="mono swatch-name">Violet</span>
+              </button>
+              <button
+                type="button"
+                class="accent-swatch"
+                data-accent-choice="amber"
+                aria-pressed="false"
+                aria-label="Amber Vinyl theme accent"
+                title="Amber Vinyl"
+              >
+                <span class="swatch-dot swatch-amber"></span>
+                <span class="mono swatch-name">Amber</span>
+              </button>
+              <button
+                type="button"
+                class="accent-swatch"
+                data-accent-choice="cyan"
+                aria-pressed="false"
+                aria-label="Arctic Cyan theme accent"
+                title="Arctic Cyan"
+              >
+                <span class="swatch-dot swatch-cyan"></span>
+                <span class="mono swatch-name">Cyan</span>
+              </button>
+              <button
+                type="button"
+                class="accent-swatch"
+                data-accent-choice="sakura"
+                aria-pressed="false"
+                aria-label="Sakura Dusk theme accent"
+                title="Sakura Dusk"
+              >
+                <span class="swatch-dot swatch-sakura"></span>
+                <span class="mono swatch-name">Sakura</span>
+              </button>
+              <button
+                type="button"
+                class="accent-swatch"
+                data-accent-choice="copper"
+                aria-pressed="false"
+                aria-label="Copper Sunset theme accent"
+                title="Copper Sunset"
+              >
+                <span class="swatch-dot swatch-copper"></span>
+                <span class="mono swatch-name">Copper</span>
+              </button>
+              <button
+                type="button"
+                class="accent-swatch"
+                data-accent-choice="monochrome"
+                aria-pressed="false"
+                aria-label="Monochrome Studio theme accent"
+                title="Monochrome Studio"
+              >
+                <span class="swatch-dot swatch-monochrome"></span>
+                <span class="mono swatch-name">Mono</span>
+              </button>
+              <button
+                type="button"
+                class="accent-swatch"
+                data-accent-choice="sapphire"
+                aria-pressed="false"
+                aria-label="Midnight Sapphire theme accent"
+                title="Midnight Sapphire"
+              >
+                <span class="swatch-dot swatch-sapphire"></span>
+                <span class="mono swatch-name">Sapphire</span>
               </button>
             </div>
           </div>
@@ -821,7 +892,7 @@
               Checking GitHub Releases
             </span>
             <a
-              href="https://github.com/opman2011/lyra/releases/tag/v2.5.0"
+              href="https://github.com/opman2011/lyra/releases/tag/v2.6.0"
               target="_blank"
               rel="noopener noreferrer"
               class="mono release-notes-link"
@@ -871,12 +942,12 @@
               <div class="download-primary-info">
                 <div class="download-badges">
                   <span class="mono badge-recommended">RECOMMENDED INSTALLER</span>
-                  <span class="mono badge-ver" data-release-version>v2.5.0</span>
+                  <span class="mono badge-ver" data-release-version>v2.6.0</span>
                   <span class="mono badge-date" data-release-date>Dec 27, 2026</span>
                 </div>
 
                 <h3 class="download-filename mono" id="winSetupFilename">
-                  Lyra-v2.5.0-Windows-Setup.exe
+                  Lyra-v2.6.0-Windows-Setup.exe
                 </h3>
                 <p class="download-desc">
                   Standard installer for Windows 10 and Windows 11 (64-bit). Creates Start Menu shortcut and supports fast automatic in-app updates.
@@ -904,7 +975,7 @@
                   <span class="mono size-sub">WINDOWS SETUP EXE</span>
                 </div>
                 <a
-                  href="https://github.com/opman2011/lyra/releases/download/v2.5.0/Lyra-v2.5.0-Windows-Setup.exe"
+                  href="https://github.com/opman2011/lyra/releases/download/v2.6.0/Lyra-v2.6.0-Windows-Setup.exe"
                   class="btn btn-accent btn-lg download-btn-full"
                   id="winSetupDownloadBtn"
                 >
@@ -917,7 +988,7 @@
               <div class="variant-row">
                 <div>
                   <div class="mono variant-name" id="winPortableFilename">
-                    Lyra-v2.5.0-Windows-Portable.zip
+                    Lyra-v2.6.0-Windows-Portable.zip
                   </div>
                   <p class="variant-note">
                     No-install portable archive for USB drives or restricted PCs. Extract and launch directly.
@@ -936,7 +1007,7 @@
                 </div>
                 <span class="mono variant-size" id="winPortableSize">23.6 MB</span>
                 <a
-                  href="https://github.com/opman2011/lyra/releases/download/v2.5.0/Lyra-v2.5.0-Windows-Portable.zip"
+                  href="https://github.com/opman2011/lyra/releases/download/v2.6.0/Lyra-v2.6.0-Windows-Portable.zip"
                   class="btn btn-ghost variant-dl"
                   id="winPortableDownloadBtn"
                 >
@@ -958,7 +1029,7 @@
               <div class="download-primary-info">
                 <div class="download-badges">
                   <span class="mono badge-recommended">RECOMMENDED APK</span>
-                  <span class="mono badge-ver" data-release-version>v2.5.0</span>
+                  <span class="mono badge-ver" data-release-version>v2.6.0</span>
                   <span class="mono badge-date" data-release-date>Dec 27, 2026</span>
                 </div>
 
@@ -991,7 +1062,7 @@
                   <span class="mono size-sub">ANDROID ARM64 APK</span>
                 </div>
                 <a
-                  href="https://github.com/opman2011/lyra/releases/download/v2.5.0/app-arm64-v8a-release.apk"
+                  href="https://github.com/opman2011/lyra/releases/download/v2.6.0/app-arm64-v8a-release.apk"
                   class="btn btn-accent btn-lg download-btn-full"
                   id="androidPrimaryDownloadBtn"
                 >
@@ -1015,7 +1086,7 @@
           <!-- Safe Release Notes Drawer -->
           <details class="native-disclosure" id="releaseNotesDetails">
             <summary class="disclosure-summary mono">
-              <span class="disclosure-label" id="releaseNotesSummary">Release notes for v2.5.0</span>
+              <span class="disclosure-label" id="releaseNotesSummary">Release notes for v2.6.0</span>
             </summary>
             <div class="disclosure-body">
               <div class="release-notes-content" id="releaseNotesContent">
@@ -1061,7 +1132,7 @@
               <span class="mono step-num">01</span>
               <h3 class="step-title">Download Setup .exe</h3>
               <p class="step-body">
-                Grab <code>Lyra-v2.5.0-Windows-Setup.exe</code> above, or pick the portable archive if you prefer running without installation.
+                Grab <code>Lyra-v2.6.0-Windows-Setup.exe</code> above, or pick the portable archive if you prefer running without installation.
               </p>
             </li>
             <li class="install-step">
@@ -1086,7 +1157,7 @@
             </summary>
             <div class="disclosure-body">
               <p class="disclosure-text">
-                Extract the entire <code>Lyra-v2.5.0-Windows-Portable.zip</code> folder to a writable directory such as your Desktop or Documents before running <code>Lyra.exe</code>. Do not launch the executable from inside the ZIP preview window.
+                Extract the entire <code>Lyra-v2.6.0-Windows-Portable.zip</code> folder to a writable directory such as your Desktop or Documents before running <code>Lyra.exe</code>. Do not launch the executable from inside the ZIP preview window.
               </p>
             </div>
           </details>
@@ -1141,6 +1212,8 @@
       </div>
 
       <div class="footer-links">
+        <a href="./privacy.html" class="footer-link mono">Privacy</a>
+        <a href="./content-policy.html" class="footer-link mono">18+ Policy</a>
         <a
           href="https://github.com/opman2011/lyra"
           target="_blank"
@@ -1158,7 +1231,7 @@
           Releases
         </a>
         <a href="#top" class="footer-link mono">Top</a>
-        <span class="mono footer-version" data-release-version>v2.5.0</span>
+        <span class="mono footer-version" data-release-version>v2.6.0</span>
       </div>
     </div>
   </footer>

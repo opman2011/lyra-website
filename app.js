@@ -70,68 +70,68 @@ const SCREENS = [
 ];
 
 const ACCENT_PRESETS = {
-  cobalt: { name: "Cobalt", hex: 0x3b82f6, emissive: 0x1e4ea8 },
-  emerald: { name: "Emerald", hex: 0x10b981, emissive: 0x065f46 },
-  crimson: { name: "Crimson", hex: 0xef4444, emissive: 0x991b1b },
-  violet: { name: "Violet", hex: 0xa855f7, emissive: 0x6b21a8 },
+  cobalt: { name: "Cobalt", hex: 0x3b82f6, emissive: 0x1e4ea8, css: "#3b82f6", bg: "#191414" },
+  emerald: { name: "Emerald", hex: 0x10b981, emissive: 0x065f46, css: "#10b981", bg: "#101715" },
+  crimson: { name: "Crimson", hex: 0xef4444, emissive: 0x991b1b, css: "#ef4444", bg: "#171113" },
+  violet: { name: "Violet", hex: 0xa855f7, emissive: 0x6b21a8, css: "#a855f7", bg: "#13111c" },
+  amber: { name: "Amber Vinyl", hex: 0xf59e0b, emissive: 0x92400e, css: "#f59e0b", bg: "#181411" },
+  cyan: { name: "Arctic Cyan", hex: 0x06b6d4, emissive: 0x155e75, css: "#06b6d4", bg: "#0f171e" },
+  sakura: { name: "Sakura Dusk", hex: 0xf472b6, emissive: 0x9d174d, css: "#f472b6", bg: "#1a1318" },
+  copper: { name: "Copper Sunset", hex: 0xf97316, emissive: 0x9a3412, css: "#f97316", bg: "#1a1512" },
+  monochrome: { name: "Monochrome Studio", hex: 0xe5e7eb, emissive: 0x4b5563, css: "#e5e7eb", bg: "#121212" },
+  sapphire: { name: "Midnight Sapphire", hex: 0x38bdf8, emissive: 0x075985, css: "#38bdf8", bg: "#0c1322" },
 };
 
 const FALLBACK_RELEASE = {
-  tag_name: "v2.5.0",
-  published_at: "2026-12-27T07:24:20Z",
-  html_url: "https://github.com/opman2011/lyra/releases/tag/v2.5.0",
+  tag_name: "v2.6.0",
+  published_at: "2026-12-31T00:00:00Z",
+  html_url: "https://github.com/opman2011/lyra/releases/tag/v2.6.0",
   body: [
-    "## What's New in Lyra v2.5.0",
-    "- **Lyra for Windows PC:** Available on Windows with the same dark Smart Glass design, customizable themes, synced playlists, full playback bar, keyboard shortcuts, and media key controls.",
-    "- **Crisp HD Album Covers:** Sharp, full-bleed square album artwork across Home, Search, Playlists, Now Playing, and Offline Downloads with no black bars.",
-    "- **Fast In-App Updates (Android & Windows):** Faster automatic updates directly inside Lyra without opening a browser.",
-    "- **Reliability & Polish:** Smoother offline playback, consistent custom themes across every screen, and general stability improvements.",
+    "## What's New in Lyra v2.6.0",
+    "- **Multi-Account Switcher & Account Deletion:** Save up to 5 accounts per device, switch in 2 taps, or delete your account directly from Profile & Settings.",
+    "- **12 Customizable Themes & Wave Reveal:** 6 new themes (Amber Vinyl, Arctic Cyan, Sakura Dusk, Copper Sunset, Monochrome Studio, Midnight Sapphire) with a silent circular wave transition.",
+    "- **Rolling Odometer Stats & Smooth Scrolling:** Animated Listening Time & Total Plays, 90Hz/120Hz Android display support, and fluid spring scrolling.",
+    "- **Sleep Timer Fade-Out, Offline Likes & Auto-Offline:** 60-second ease-out sleep fade, instant offline likes that sync on reconnect, Smart Auto-Offline mode, and permanent All-Time Top 5 with Repeat-One counting.",
     "### Which File to Download",
-    "- **Windows PC:** `Lyra-v2.5.0-Windows-Setup.exe` (recommended installer; if Windows SmartScreen appears, click **More info -> Run anyway**), or `Lyra-v2.5.0-Windows-Portable.zip` for portable use.",
+    "- **Windows PC:** `Lyra-v2.6.0-Windows-Setup.exe` (recommended installer; if Windows SmartScreen appears, click **More info -> Run anyway**), or `Lyra-v2.6.0-Windows-Portable.zip` for portable use.",
     "- **Android:** `app-arm64-v8a-release.apk` (recommended for most modern phones), `app-universal-release.apk` if unsure, or `app-armeabi-v7a-release.apk` for older 32-bit phones.",
   ].join("\n"),
   assets: [
     {
-      name: "Lyra-v2.5.0-Windows-Setup.exe",
+      name: "Lyra-v2.6.0-Windows-Setup.exe",
       size: 19856259,
-      digest: "sha256:f7b3d9665d1a985d7f74f46356dbad95ab0037267d4b5ca15ff7fe58e14de8d9",
       browser_download_url:
-        "https://github.com/opman2011/lyra/releases/download/v2.5.0/Lyra-v2.5.0-Windows-Setup.exe",
+        "https://github.com/opman2011/lyra/releases/download/v2.6.0/Lyra-v2.6.0-Windows-Setup.exe",
     },
     {
-      name: "Lyra-v2.5.0-Windows-Portable.zip",
+      name: "Lyra-v2.6.0-Windows-Portable.zip",
       size: 24748490,
-      digest: "sha256:2b88408b52713377a72789f0fe1e2307cf2c5651e5635d0bc5ae21adb7b0ae55",
       browser_download_url:
-        "https://github.com/opman2011/lyra/releases/download/v2.5.0/Lyra-v2.5.0-Windows-Portable.zip",
+        "https://github.com/opman2011/lyra/releases/download/v2.6.0/Lyra-v2.6.0-Windows-Portable.zip",
     },
     {
       name: "app-arm64-v8a-release.apk",
       size: 29605614,
-      digest: "sha256:e0061cb6d9070abfa38a187326de63e68384a7c00778be07aa09de8c5b3bd2f4",
       browser_download_url:
-        "https://github.com/opman2011/lyra/releases/download/v2.5.0/app-arm64-v8a-release.apk",
+        "https://github.com/opman2011/lyra/releases/download/v2.6.0/app-arm64-v8a-release.apk",
     },
     {
       name: "app-universal-release.apk",
       size: 80583368,
-      digest: "sha256:3d6943661ec242adb475f8145fa1565204370afbb7be819b7ccb77fd4ef1e960",
       browser_download_url:
-        "https://github.com/opman2011/lyra/releases/download/v2.5.0/app-universal-release.apk",
+        "https://github.com/opman2011/lyra/releases/download/v2.6.0/app-universal-release.apk",
     },
     {
       name: "app-armeabi-v7a-release.apk",
       size: 27235438,
-      digest: "sha256:131d03e7399bd00da0af60df5d36a7cd42bfe2126a6f8d361e04a6de2e3f8861",
       browser_download_url:
-        "https://github.com/opman2011/lyra/releases/download/v2.5.0/app-armeabi-v7a-release.apk",
+        "https://github.com/opman2011/lyra/releases/download/v2.6.0/app-armeabi-v7a-release.apk",
     },
     {
       name: "app-x86_64-release.apk",
       size: 30824244,
-      digest: "sha256:c76b22210e8c92483efd4747ef0cfbbec4c55903a4f5b9b4bcf80514a65ce48c",
       browser_download_url:
-        "https://github.com/opman2011/lyra/releases/download/v2.5.0/app-x86_64-release.apk",
+        "https://github.com/opman2011/lyra/releases/download/v2.6.0/app-x86_64-release.apk",
     },
   ],
 };
@@ -272,25 +272,139 @@ function initMobileNav() {
   });
 }
 
-/* Theme Accent Swatch Control */
+/* Theme Accent Swatch Control + Silent 700ms Spam-Proof Circular Wave Engine */
+const THEME_WAVE_DURATION_MS = 700;
+const THEME_WAVE_MAX_LAYERS = 4;
+const activeThemeWaves = [];
+
+function spawnThemeWave(preset, clientX, clientY) {
+  if (REDUCED_MOTION) return;
+  const layer = document.getElementById("themeWaveLayer");
+  if (!layer || typeof Element.prototype.animate !== "function") return;
+
+  const vw = window.innerWidth || document.documentElement.clientWidth || 1280;
+  const vh = window.innerHeight || document.documentElement.clientHeight || 720;
+  const x = Number.isFinite(clientX) ? clientX : vw / 2;
+  const y = Number.isFinite(clientY) ? clientY : vh / 2;
+  const maxR = Math.hypot(Math.max(x, vw - x), Math.max(y, vh - y)) + 16;
+
+  // Cap overlapping waves at 4 so rapid spam stays silky with zero DOM leaks.
+  while (activeThemeWaves.length >= THEME_WAVE_MAX_LAYERS) {
+    const oldest = activeThemeWaves.shift();
+    oldest.cleanup();
+  }
+
+  const wrap = document.createElement("div");
+  const fill = document.createElement("div");
+  fill.className = "theme-wave-fill";
+  fill.style.background = `radial-gradient(circle at ${x}px ${y}px, transparent 0%, ${preset.css}26 62%, ${preset.bg}e8 92%, ${preset.css}99 100%)`;
+
+  const ring = document.createElement("div");
+  ring.className = "theme-wave-ring";
+  ring.style.left = `${x - 1}px`;
+  ring.style.top = `${y - 1}px`;
+  ring.style.borderColor = preset.css;
+  ring.style.boxShadow = `0 0 0 1px ${preset.css}55`;
+
+  wrap.appendChild(fill);
+  wrap.appendChild(ring);
+  layer.appendChild(wrap);
+
+  const fillAnim = fill.animate(
+    [
+      { clipPath: `circle(0px at ${x}px ${y}px)`, opacity: 0.92 },
+      { clipPath: `circle(${maxR * 0.65}px at ${x}px ${y}px)`, opacity: 0.5, offset: 0.62 },
+      { clipPath: `circle(${maxR}px at ${x}px ${y}px)`, opacity: 0 },
+    ],
+    {
+      duration: THEME_WAVE_DURATION_MS,
+      easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+      fill: "forwards",
+    }
+  );
+
+  const ringAnim = ring.animate(
+    [
+      { transform: "scale(1)", opacity: 0.85 },
+      { transform: `scale(${maxR})`, opacity: 0 },
+    ],
+    {
+      duration: THEME_WAVE_DURATION_MS,
+      easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+      fill: "forwards",
+    }
+  );
+
+  let cleaned = false;
+  let fallbackTimer = 0;
+  const entry = {
+    cleanup() {
+      if (cleaned) return;
+      cleaned = true;
+      if (fallbackTimer) window.clearTimeout(fallbackTimer);
+      try { fillAnim.cancel(); } catch {}
+      try { ringAnim.cancel(); } catch {}
+      wrap.remove();
+      const idx = activeThemeWaves.indexOf(entry);
+      if (idx !== -1) activeThemeWaves.splice(idx, 1);
+    },
+  };
+
+  activeThemeWaves.push(entry);
+  fillAnim.onfinish = () => entry.cleanup();
+  fillAnim.oncancel = () => entry.cleanup();
+  fallbackTimer = window.setTimeout(() => entry.cleanup(), THEME_WAVE_DURATION_MS + 120);
+}
+
 function initAccentSwatches() {
   const buttons = document.querySelectorAll("[data-accent-choice]");
-  const applyAccent = (key) => {
-    if (!ACCENT_PRESETS[key]) return;
-    sceneState.accentKey = key;
-    document.documentElement.setAttribute("data-accent", key);
+  const initialAttr = document.documentElement.getAttribute("data-accent");
+  const initialKey = ACCENT_PRESETS[initialAttr] ? initialAttr : "cobalt";
+
+  const syncButtons = (key) => {
     buttons.forEach((b) => {
       const active = b.dataset.accentChoice === key;
       b.classList.toggle("is-active", active);
       b.setAttribute("aria-pressed", String(active));
     });
-    if (typeof sceneState.onAccentChange === "function") {
-      sceneState.onAccentChange(ACCENT_PRESETS[key]);
+  };
+
+  sceneState.accentKey = initialKey;
+  syncButtons(initialKey);
+
+  const applyAccent = (key, event, sourceBtn) => {
+    const preset = ACCENT_PRESETS[key];
+    if (!preset || sceneState.accentKey === key) return;
+
+    let originX = window.innerWidth / 2;
+    let originY = window.innerHeight / 2;
+    if (event && event.clientX > 0 && event.clientY > 0) {
+      originX = event.clientX;
+      originY = event.clientY;
+    } else if (sourceBtn) {
+      const rect = sourceBtn.getBoundingClientRect();
+      originX = rect.left + rect.width / 2;
+      originY = rect.top + rect.height / 2;
     }
+
+    sceneState.accentKey = key;
+    document.documentElement.setAttribute("data-accent", key);
+    try {
+      window.localStorage.setItem("lyra-accent", key);
+    } catch {
+      // Ignore storage failures in private browsing.
+    }
+    syncButtons(key);
+    if (typeof sceneState.onAccentChange === "function") {
+      sceneState.onAccentChange(preset);
+    }
+    spawnThemeWave(preset, originX, originY);
   };
 
   buttons.forEach((btn) => {
-    btn.addEventListener("click", () => applyAccent(btn.dataset.accentChoice));
+    btn.addEventListener("click", (e) =>
+      applyAccent(btn.dataset.accentChoice, e, btn)
+    );
   });
 }
 
@@ -1233,6 +1347,9 @@ async function initAcousticScene() {
       paintBars();
       renderer.render(scene, camera);
     };
+    if (ACCENT_PRESETS[sceneState.accentKey]) {
+      sceneState.onAccentChange(ACCENT_PRESETS[sceneState.accentKey]);
+    }
 
     const placeSculpture = () => {
       const width = heroEl.clientWidth;
